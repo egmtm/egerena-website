@@ -151,10 +151,10 @@
         <div class="glass-card">
             <section class="section">
                 <div class="download-section">
-                <h3 translate="no">📦 EGM Downloader 1.5.5.0</h3>
+                <h3 translate="no">📦 EGM Downloader 1.5.6.0</h3>
                 <a href="https://egerena.com/apps/EGMdM.zip" class="download-btn">Download</a>
                 <p class="version-subtitle" style="text-align:center;margin-top:4px">145 MB &middot; ~300 MB after install &middot; near instant startup</p>
-                <p class="sha256-line" translate="no">SHA256: 757e411467cc69153fca42fcb683bd7419a3eff2868dce5323a1a8d60e22034d</p>
+                <p class="sha256-line" translate="no">SHA256: d6cfc6eadd677f42b077799b7999b87ae4dfe3c8f8f5a3c9d67fc2da98733e33</p>
 
                 <!-- Apple Notarization Trust Signal -->
                 <details class="disclaimer-collapsible apple-trust-signal" id="apple-trust-signal">
@@ -170,29 +170,33 @@
                 </details>
 
 <p class="whats-new-content">
-                    <strong>What's New in <span translate="no">1.5.5.0</span> — 11/26/2026:</strong><br>
-<em class="polish-label" translate="no">sudo, please</em><br><br>
-                    • New: MP4 · H.265 video output, under MP4 · H.264 in the Video list. A video that is already H.265 is kept as it is; any other video is converted after the download, on a supported GPU when there is one. Without one the conversion is slow, so it is not recommended.<br>
-                    • Fixed: Upscale now works on videos recorded with a rotation, like many phone videos, which it skipped without a word.<br>
-                    • Fixed: A direct link to a video file no longer keeps showing Fetching quality. It has no quality choices and is downloaded in your chosen format.<br>
-                    • Updated: yt-dlp 2026.11.23 now comes with the app.<br>
-                    • Updated to Electron version 45.5.0.
+                    <strong>What's New in <span translate="no">1.5.6.0</span> — 12/02/2026:</strong><br>
+<em class="polish-label" translate="no">gotta go</em><br><br>
+                    • Changed: Swapped the Fetch and Delete buttons in a Subscriptions channel. Delete still asks before it removes a channel.<br>
+                    • Changed: The question before a channel is removed now opens on Cancel, so pressing Enter by mistake keeps the channel.<br>
+                    • Changed: In the Subscriptions window, Escape now closes a question as Cancel.<br>
+                    • Fixed: In the Subscriptions window, a question that opens now cancels the one already open, so Delete only removes the channel its question names.<br>
+                    • Updated to Electron version 45.6.0.
                 </p>
                 <div class="release-video">
-                    <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.5.0_16x9_music.jpg" aria-describedby="release-caption">
-                        <source src="/apps/media/egm_downloader_v1.5.5.0_16x9_music.mp4" type="video/mp4">
-                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.5.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
+                    <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_16x9_music.jpg" aria-describedby="release-caption">
+                        <source src="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4" type="video/mp4">
+                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
                     </video>
-                    <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.5.0_9x16_music.jpg" aria-describedby="release-caption">
-                        <source src="/apps/media/egm_downloader_v1.5.5.0_9x16_music.mp4" type="video/mp4">
-                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.5.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
+                    <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_9x16_music.jpg" aria-describedby="release-caption">
+                        <source src="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4" type="video/mp4">
+                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
                     </video>
-                    <p class="tour-caption" id="release-caption">The release in 32 seconds. It has music and plays only when you press play.</p>
+                    <p class="tour-caption" id="release-caption">The release in 22 seconds. It has music and plays only when you press play.</p>
                 </div>
 
                 <details class="history-details">
                     <summary class="history-summary">▼ Previous Updates</summary>
                     <div class="history-content">
+                        <p class="history-item">
+                            <strong><span translate="no">v1.5.5.0</span> — <span translate="no">SUDO, PLEASE</span> — 11/26/2026:</strong><br>
+                            • MP4 · H.265 video output, under MP4 · H.264 in the Video list, with a video that is already H.265 kept as it is and any other video converted after the download, on a supported GPU when there is one, Upscale working on videos recorded with a rotation, like many phone videos, a direct link to a video file no longer showing Fetching quality and downloaded in your chosen format, and the Electron runtime updated to v45.5.0
+                        </p>
                         <p class="history-item">
                             <strong><span translate="no">v1.5.4.1</span> — <span translate="no">RAW FEED: RELOADED</span> — 11/18/2026:</strong><br>
                             • Pause and Resume for live recordings, with the paused time left out and the pieces joined into one file, a question when you quit during a live recording asking whether to save it, discard it or keep the app open, a finished download staying on screen for a moment and then fading away, with a live recording that saved with a note kept on screen for 15 seconds, Update Plugins ignoring your pip settings and pip cache at every step, including when it builds the yt-dlp nightly, the MP3 descriptions in the Audio Quality list showing in your language, a long description in the quality lists getting a little smaller to stay on one line, a switch in Advanced that hides the footer, with the language selector keeping its own switch, a slightly narrower History, Themes and Advanced panel, with the Interface switches in Advanced sharing one row and having shorter names, and the Electron runtime updated to v45.4.1, with backported ANGLE, Chromium, Dawn, FFmpeg, PDFium and V8 security fixes

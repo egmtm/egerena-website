@@ -174,25 +174,25 @@
         <section class="section">
             <div class="download-grid">
             <div class="terminal-box download-section">
-                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.5.0<span class="dl-ext">.AppImage</span></h3>
+                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.6.0<span class="dl-ext">.AppImage</span></h3>
                 <p class="dl-for">Runs on most distros. No install step, no root required.</p>
                 <a href="https://egerena.com/apps/EGMdL.zip" class="download-btn">$ ### DOWNLOAD ###</a>
-                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 0958999e46a3b0d88b9b20922f3737bf33453a106a3994645e01811d42071c2d</p>
+                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 75f1e0c4ab789eaeebfff8162fc970e66be33ff648c1ab81a54877efea733666</p>
                 <p class="sha256-line" style="margin-top:6px;opacity:0.5">172 MB &middot; ~300 MB after first run &middot; near instant startup</p>
             </div>
             <div class="terminal-box download-section">
-                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.5.0<span class="dl-ext">.deb</span></h3>
+                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.6.0<span class="dl-ext">.deb</span></h3>
                 <p class="dl-for">For 64-bit Debian, Ubuntu and distributions built on them.</p>
                 <a href="https://egerena.com/apps/EGMdL.deb" class="download-btn">$ ### DOWNLOAD ###</a>
-                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 3f0d367f8bcfbe6f11d715ba6e02e09edbde3552d0f8e7081289cf1b0f856fe8</p>
+                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 8ae9113b45f37d1c571e6ea1def4e0359ec351072792b1247ea85d72900aa028</p>
                 <p class="sha256-line" style="margin-top:6px;opacity:0.5">138 MB</p>
             </div>
             <div class="terminal-box download-section">
-                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.5.0<span class="dl-ext">.rpm</span></h3>
+                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.6.0<span class="dl-ext">.rpm</span></h3>
                 <p class="dl-for">For 64-bit Fedora 45, openSUSE Tumbleweed and openSUSE Leap 16.1.</p>
                 <a href="https://egerena.com/apps/EGMdL.rpm" class="download-btn">$ ### DOWNLOAD ###</a>
-                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: ea09947d68229362cc0768638e0877be1f16ff1d8e258c982ff2bef1fd158ae3</p>
-                <p class="sha256-line" style="margin-top:6px;opacity:0.5">123 MB</p>
+                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 8fa52ccb9877f9506375c640898e6886652d1c0ddca710b59a218739203c1fc2</p>
+                <p class="sha256-line" style="margin-top:6px;opacity:0.5">124 MB</p>
             </div>
             </div>
         </section>
@@ -223,35 +223,38 @@
         <!-- What's New Section -->
         <section class="section">
             <div class="terminal-box">
-                <div class="section-header">> WHAT'S NEW IN <span translate="no">v1.5.5.0</span></div>
+                <div class="section-header">> WHAT'S NEW IN <span translate="no">v1.5.6.0</span></div>
                 <div class="section-divider">─────────────────────────────────────────────────────────────────────</div>
-                <div class="whats-new-subtitle"><span translate="no">v1.5.5.0</span> — 11/26/2026</div>
+                <div class="whats-new-subtitle"><span translate="no">v1.5.6.0</span> — 12/02/2026</div>
                 <p class="terminal-command" translate="no">$ changelog --latest</p>
-                <div class="polish-label" translate="no">// sudo, please</div>
+                <div class="polish-label" translate="no">// gotta go</div>
                 <ul>
-                    <li>New: EGM Downloader is now also offered as a .deb package for 64 bit Debian, Ubuntu and distributions built on them. It needs no libfuse2 and shares your settings and history with the AppImage.</li>
-                    <li>New: EGM Downloader is now also offered as an .rpm package for 64 bit Fedora and openSUSE. It needs no FUSE and shares your settings and history with the AppImage and the .deb.</li>
-                    <li>Security: The .deb and .rpm packages run the app's interface in Chromium's sandbox, as the other platforms do. The AppImage keeps running without it, as before.</li>
-                    <li>New: MP4 · H.265 video output, under MP4 · H.264 in the Video list. A video that is already H.265 is kept as it is; any other video is converted after the download, on a supported GPU when there is one. Without one the conversion is slow, so it is not recommended.</li>
-                    <li>Fixed: Upscale now works on videos recorded with a rotation, like many phone videos, which it skipped without a word.</li>
-                    <li>Fixed: A direct link to a video file no longer keeps showing Fetching quality. It has no quality choices and is downloaded in your chosen format.</li>
-                    <li>Updated: yt-dlp 2026.11.23 now comes with the app.</li>
-                    <li>Updated to Electron version 45.5.0.</li>
+                    <li>Privacy: Since v1.5.3.2, after the first finished download, the app downloaded a spellcheck dictionary from Google once. It no longer does.</li>
+                    <li>Changed: Swapped the Fetch and Delete buttons in a Subscriptions channel. Delete still asks before it removes a channel.</li>
+                    <li>Changed: The question before a channel is removed now opens on Cancel, so pressing Enter by mistake keeps the channel.</li>
+                    <li>Changed: In the Subscriptions window, Escape now closes a question as Cancel.</li>
+                    <li>Fixed: In the Subscriptions window, a question that opens now cancels the one already open, so Delete only removes the channel its question names.</li>
+                    <li>Updated to Electron version 45.6.0.</li>
                 </ul>
                 <div class="release-video">
-                    <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.5.0_16x9_music.jpg" aria-describedby="release-caption">
-                        <source src="/apps/media/egm_downloader_v1.5.5.0_16x9_music.mp4" type="video/mp4">
-                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.5.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
+                    <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_16x9_music.jpg" aria-describedby="release-caption">
+                        <source src="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4" type="video/mp4">
+                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
                     </video>
-                    <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.5.0_9x16_music.jpg" aria-describedby="release-caption">
-                        <source src="/apps/media/egm_downloader_v1.5.5.0_9x16_music.mp4" type="video/mp4">
-                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.5.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
+                    <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_9x16_music.jpg" aria-describedby="release-caption">
+                        <source src="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4" type="video/mp4">
+                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
                     </video>
-                    <p class="tour-caption" id="release-caption">The release in 32 seconds. It has music and plays only when you press play.</p>
+                    <p class="tour-caption" id="release-caption">The release in 22 seconds. It has music and plays only when you press play.</p>
                 </div>
                 <details class="history-details">
                     <summary class="history-summary" translate="no">$ changelog --show-all</summary>
                     <div class="history-content">
+                        <div class="whats-new-subtitle history-version"><span translate="no">v1.5.5.0</span> — <span translate="no">SUDO, PLEASE</span> — 11/26/2026</div>
+                        <ul>
+                            <li>MP4 · H.265 video output, under MP4 · H.264 in the Video list, with a video that is already H.265 kept as it is and any other video converted after the download, on a supported GPU when there is one, Upscale working on videos recorded with a rotation, like many phone videos, a direct link to a video file no longer showing Fetching quality and downloaded in your chosen format, and the Electron runtime updated to v45.5.0</li>
+                        </ul>
+
                         <div class="whats-new-subtitle history-version"><span translate="no">v1.5.4.1</span> — <span translate="no">RAW FEED: RELOADED</span> — 11/18/2026</div>
                         <ul>
                             <li>Pause and Resume for live recordings, with the paused time left out and the pieces joined into one file, a question when you quit during a live recording asking whether to save it, discard it or keep the app open, a finished download staying on screen for a moment and then fading away, with a live recording that saved with a note kept on screen for 15 seconds, Update Plugins ignoring your pip settings and pip cache at every step, including when it builds the yt-dlp nightly, the MP3 descriptions in the Audio Quality list showing in your language, a long description in the quality lists getting a little smaller to stay on one line, a switch in Advanced that hides the footer, with the language selector keeping its own switch, a slightly narrower History, Themes and Advanced panel, with the Interface switches in Advanced sharing one row and having shorter names, and the Electron runtime updated to v45.4.1, with backported ANGLE, Chromium, Dawn, FFmpeg, PDFium and V8 security fixes</li>

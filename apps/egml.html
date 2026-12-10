@@ -174,25 +174,25 @@
         <section class="section">
             <div class="download-grid">
             <div class="terminal-box download-section">
-                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.6.0<span class="dl-ext">.AppImage</span></h3>
+                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.7.0<span class="dl-ext">.AppImage</span></h3>
                 <p class="dl-for">Runs on most distros. No install step, no root required.</p>
                 <a href="https://egerena.com/apps/EGMdL.zip" class="download-btn">$ ### DOWNLOAD ###</a>
-                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 75f1e0c4ab789eaeebfff8162fc970e66be33ff648c1ab81a54877efea733666</p>
+                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 359606c4fb28872504ddc0089678cd22bbba031515640fb3fea7a556efbcc129</p>
                 <p class="sha256-line" style="margin-top:6px;opacity:0.5">172 MB &middot; ~300 MB after first run &middot; near instant startup</p>
             </div>
             <div class="terminal-box download-section">
-                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.6.0<span class="dl-ext">.deb</span></h3>
+                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.7.0<span class="dl-ext">.deb</span></h3>
                 <p class="dl-for">For 64-bit Debian, Ubuntu and distributions built on them.</p>
                 <a href="https://egerena.com/apps/EGMdL.deb" class="download-btn">$ ### DOWNLOAD ###</a>
-                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 8ae9113b45f37d1c571e6ea1def4e0359ec351072792b1247ea85d72900aa028</p>
+                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 6dd4722ed43e401ab35aacc289b803c85b54574210b39cc90a912058d53bb21e</p>
                 <p class="sha256-line" style="margin-top:6px;opacity:0.5">138 MB</p>
             </div>
             <div class="terminal-box download-section">
-                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.6.0<span class="dl-ext">.rpm</span></h3>
+                <h3 translate="no" aria-level="2">> EGM_DOWNLOADER_v1.5.7.0<span class="dl-ext">.rpm</span></h3>
                 <p class="dl-for">For 64-bit Fedora 45, openSUSE Tumbleweed and openSUSE Leap 16.1.</p>
                 <a href="https://egerena.com/apps/EGMdL.rpm" class="download-btn">$ ### DOWNLOAD ###</a>
-                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: 8fa52ccb9877f9506375c640898e6886652d1c0ddca710b59a218739203c1fc2</p>
-                <p class="sha256-line" style="margin-top:6px;opacity:0.5">124 MB</p>
+                <p class="sha256-line" style="margin-top:10px" translate="no">SHA256: c14a422b3a87ae4a4a5d48246d691dde50276bededb162b399118c2008249fd3</p>
+                <p class="sha256-line" style="margin-top:6px;opacity:0.5">123 MB</p>
             </div>
             </div>
         </section>
@@ -220,36 +220,58 @@
             </details>
         </section>
 
+        <!-- Update signatures notice (1.5.7.0) -->
+        <section class="section">
+            <details class="heads-up" id="update-signatures-notice">
+                <summary class="heads-up-summary">
+                    <span class="heads-up-icon">ⓘ</span>
+                    <span class="heads-up-title">Every update is now signed twice</span>
+                    <span class="heads-up-badge">new</span>
+                    <span class="heads-up-chevron">›</span>
+                </summary>
+                <div class="heads-up-body">
+                    <p>From <span translate="no">v1.5.7.0</span>, the file the app reads to find updates carries two signatures: the one the app has checked until now (<span translate="no">Ed25519</span>) and a new post quantum one (<span translate="no">ML-DSA-87</span>, a NIST standard, <span translate="no">FIPS 204</span>). The app checks both before it trusts an update. Older versions keep checking the first one, so they still update as usual.</p>
+                    <p>Why now: recent research has the industry moving to post quantum signatures. It is not an immediate threat. We are moving early so our updates stay trustworthy.</p>
+                    <p><strong>What you do:</strong> install <span translate="no">v1.5.7.0</span> as usual, from the link the app shows or from this page. From this version, the update link only opens pages on <span translate="no">egerena.com</span>; any other link opens the download page instead.</p>
+                    <p>If an update ever fails to verify, download the app again from this page and check its SHA256 against the one shown here.</p>
+                </div>
+            </details>
+        </section>
+
         <!-- What's New Section -->
         <section class="section">
             <div class="terminal-box">
-                <div class="section-header">> WHAT'S NEW IN <span translate="no">v1.5.6.0</span></div>
+                <div class="section-header">> WHAT'S NEW IN <span translate="no">v1.5.7.0</span></div>
                 <div class="section-divider">─────────────────────────────────────────────────────────────────────</div>
-                <div class="whats-new-subtitle"><span translate="no">v1.5.6.0</span> — 12/02/2026</div>
+                <div class="whats-new-subtitle"><span translate="no">v1.5.7.0</span> — 12/09/2026</div>
                 <p class="terminal-command" translate="no">$ changelog --latest</p>
-                <div class="polish-label" translate="no">// gotta go</div>
+                <div class="polish-label" translate="no">// back home</div>
                 <ul>
-                    <li>Privacy: Since v1.5.3.2, after the first finished download, the app downloaded a spellcheck dictionary from Google once. It no longer does.</li>
-                    <li>Changed: Swapped the Fetch and Delete buttons in a Subscriptions channel. Delete still asks before it removes a channel.</li>
-                    <li>Changed: The question before a channel is removed now opens on Cancel, so pressing Enter by mistake keeps the channel.</li>
-                    <li>Changed: In the Subscriptions window, Escape now closes a question as Cancel.</li>
-                    <li>Fixed: In the Subscriptions window, a question that opens now cancels the one already open, so Delete only removes the channel its question names.</li>
-                    <li>Updated to Electron version 45.6.0.</li>
+                    <li>Security: Update feeds now carry a second, post quantum signature (ML-DSA-87), and the app checks both signatures before it trusts an update (the portable app does not check for updates).</li>
+                    <li>Security: The update link now opens only on egerena.com; any other link opens the download page instead.</li>
+                    <li>Updated: yt-dlp 2026.12.6 and its challenge solver 0.9.0 now come with the app.</li>
+                    <li>Updated: curl_cffi 0.17.1, the library that lets the app download from sites that check which browser is asking, now comes with the app.</li>
+                    <li>Updated to Electron version 45.7.0.</li>
                 </ul>
                 <div class="release-video">
-                    <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_16x9_music.jpg" aria-describedby="release-caption">
-                        <source src="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4" type="video/mp4">
-                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
+                    <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.7.0_16x9_music.jpg" aria-describedby="release-caption">
+                        <source src="/apps/media/egm_downloader_v1.5.7.0_16x9_music.mp4" type="video/mp4">
+                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.7.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
                     </video>
-                    <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_9x16_music.jpg" aria-describedby="release-caption">
-                        <source src="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4" type="video/mp4">
-                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
+                    <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.7.0_9x16_music.jpg" aria-describedby="release-caption">
+                        <source src="/apps/media/egm_downloader_v1.5.7.0_9x16_music.mp4" type="video/mp4">
+                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.7.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
                     </video>
-                    <p class="tour-caption" id="release-caption">The release in 22 seconds. It has music and plays only when you press play.</p>
+                    <p class="tour-caption" id="release-caption">The release in 29 seconds. It has music and plays only when you press play.</p>
                 </div>
                 <details class="history-details">
                     <summary class="history-summary" translate="no">$ changelog --show-all</summary>
                     <div class="history-content">
+                        <div class="whats-new-subtitle history-version"><span translate="no">v1.5.6.0</span> — <span translate="no">GOTTA GO</span> — 12/02/2026</div>
+                        <ul>
+                            <li>Fetch and Delete swapped in a Subscriptions channel, with Delete still asking before it removes a channel, the question before a channel is removed opening on Cancel, so pressing Enter by mistake keeps the channel, Escape closing a question in the Subscriptions window as Cancel, a question that opens cancelling the one already open, so Delete only removes the channel its question names, and the Electron runtime updated to v45.6.0</li>
+                        </ul>
+
                         <div class="whats-new-subtitle history-version"><span translate="no">v1.5.5.0</span> — <span translate="no">SUDO, PLEASE</span> — 11/26/2026</div>
                         <ul>
                             <li>MP4 · H.265 video output, under MP4 · H.264 in the Video list, with a video that is already H.265 kept as it is and any other video converted after the download, on a supported GPU when there is one, Upscale working on videos recorded with a rotation, like many phone videos, a direct link to a video file no longer showing Fetching quality and downloaded in your chosen format, and the Electron runtime updated to v45.5.0</li>

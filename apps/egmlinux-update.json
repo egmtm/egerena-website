@@ -1,14 +1,24 @@
 {
   "_comment": "EGM Downloader Linux \u2014 informational, no auto-update. Upload to egerena.com/apps/egmlinux-update.json",
   "_version_notes": [
-    "Privacy: Since v1.5.3.2, after the first finished download, the app downloaded a spellcheck dictionary from Google once. It no longer does.",
-    "Changed: Swapped the Fetch and Delete buttons in a Subscriptions channel. Delete still asks before it removes a channel.",
-    "Changed: The question before a channel is removed now opens on Cancel, so pressing Enter by mistake keeps the channel.",
-    "Changed: In the Subscriptions window, Escape now closes a question as Cancel.",
-    "Fixed: In the Subscriptions window, a question that opens now cancels the one already open, so Delete only removes the channel its question names.",
-    "Updated to Electron version 45.6.0."
+    "Security: Update feeds now carry a second, post quantum signature (ML-DSA-87), and the app checks both signatures before it trusts an update (the portable app does not check for updates).",
+    "Security: The update link now opens only on egerena.com; any other link opens the download page instead.",
+    "Updated: yt-dlp 2026.12.6 and its challenge solver 0.9.0 now come with the app.",
+    "Updated: curl_cffi 0.17.1, the library that lets the app download from sites that check which browser is asking, now comes with the app.",
+    "Updated to Electron version 45.7.0."
   ],
   "_history": [
+    {
+      "version": "1.5.7.0",
+      "date": "12/09/2026",
+      "notes": [
+        "Security: Update feeds now carry a second, post quantum signature (ML-DSA-87), and the app checks both signatures before it trusts an update (the portable app does not check for updates).",
+        "Security: The update link now opens only on egerena.com; any other link opens the download page instead.",
+        "Updated: yt-dlp 2026.12.6 and its challenge solver 0.9.0 now come with the app.",
+        "Updated: curl_cffi 0.17.1, the library that lets the app download from sites that check which browser is asking, now comes with the app.",
+        "Updated to Electron version 45.7.0."
+      ]
+    },
     {
       "version": "1.5.6.0",
       "date": "12/02/2026",
@@ -67,31 +77,20 @@
         "New: The app now includes THIRD_PARTY_NOTICES.txt, with the licenses of the libraries it bundles.",
         "Electron runtime updated to v45.3.2. It no longer trusts certificates issued by eMudhra's revoked RSA intermediates."
       ]
-    },
-    {
-      "version": "1.5.2.3",
-      "date": "11/05/2026",
-      "notes": [
-        "Fixed: Random theme on launch no longer picks a seasonal theme outside its dates.",
-        "Fixed: The message when ffmpeg could not be downloaded now names the buttons that exist, in every language.",
-        "Fixed: 7 themes (Dark World, Mermaid, Woodgrain, Odd Cab, Havana, Hangang and Seoul) have clearer accents, error colors and quiet text. Hangang is now cyan instead of pink.",
-        "Fixed: The color dots in the theme lists now match the real colors of every theme.",
-        "Security: Thumbnail file names in History are checked the same strict way everywhere.",
-        "Electron runtime updated to v45.2.3."
-      ]
     }
   ],
-  "_last_updated": "2026-12-02T08:28:23-05:00",
-  "version": "1.5.6.0",
-  "build": 180,
-  "label": "v1.5.6.0 - Build 180 - 12/2/2026 3:10 AM EST",
+  "_last_updated": "2026-12-09T23:48:51-05:00",
+  "version": "1.5.7.0",
+  "build": 181,
+  "label": "v1.5.7.0 - Build 181 - 12/9/2026 10:50 PM EST",
   "downloadUrl": "https://egerena.com/apps/egml.html",
   "zip": "EGMdL.zip",
   "_checksums": {
-    "sha256": "75f1e0c4ab789eaeebfff8162fc970e66be33ff648c1ab81a54877efea733666",
+    "sha256": "359606c4fb28872504ddc0089678cd22bbba031515640fb3fea7a556efbcc129",
     "algorithm": "SHA-256",
     "file": "EGMdL.zip"
   },
-  "size_bytes": 180717336,
-  "signature": "Smzo0siDJ46Rk8Qy+FcyvOL/gnilpFuS086IaUF+DS4buekj6USEBXo2389hzCYr00sJc6dkC1+yF3G8cNW1AQ=="
+  "size_bytes": 180226516,
+  "signature_mldsa87": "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",
+  "signature": "3VcPnc1Cj7oeJAMsXzGyW2wvIezVvAE2trbL+9cQmYVbg51wa4MYwVA1j1l5SP5nVDtD/3TiIcNUCShrWJqcDA=="
 }

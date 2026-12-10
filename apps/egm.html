@@ -6,7 +6,7 @@
     <meta name="description" content="EGM Downloader - Professional video downloader for Windows. 1000+ supported sites, smart quality selection, and concurrent downloads.">
     <meta name="keywords" content="video downloader, youtube downloader, yt-dlp, windows downloader, multi-site downloader">
     <meta name="author" content="egerena.com">
-    <meta property="og:title" content="EGM Downloader v1.5.6.0 - Professional Video Downloader">
+    <meta property="og:title" content="EGM Downloader v1.5.7.0 - Professional Video Downloader">
     <meta property="og:description" content="Professional video downloader with zero-config setup. 1000+ supported sites, smart quality selection, and concurrent downloads.">
     <meta property="og:url" content="https://egerena.com/apps/egm.html">
     <meta property="og:type" content="website">
@@ -106,14 +106,14 @@
 
         <section class="section">
             <div class="card download-card">
-                <h2 class="download-title" translate="no">EGM Downloader v1.5.6.0</h2>
+                <h2 class="download-title" translate="no">EGM Downloader v1.5.7.0</h2>
                 <a href="https://egerena.com/apps/EGMd.zip" class="download-btn">Download <span translate="no">EGM Downloader</span></a>
                 <p class="version-subtitle">Installer &middot; adds Start Menu shortcut &middot; auto-updates &middot; 122 MB &middot; ~800 MB after install</p>
-                <p class="sha256-line" translate="no">SHA256: 2bc851526e01aaae0f5154d7cacc52bc40270ad9c5019c43a153fdc4367b0057</p>
+                <p class="sha256-line" translate="no">SHA256: 6dcaef44d1e862ce66b9478513413f7beddf7c1deffd29912895c7352a433254</p>
                 <div class="portable-divider"><span>or</span></div>
                 <a href="https://egerena.com/apps/EGMd-portable.zip" class="download-btn download-btn-secondary">Get the portable version</a>
-                <p class="version-subtitle">No install &middot; runs from any folder &middot; USB-friendly &middot; 726 KB &middot; ~1 GB after first run &middot; digitally signed</p>
-                <p class="sha256-line" translate="no">SHA256: 7b8b2e870cddef42e8877eff84a9139fcd23edd0aed587c3124338606322510d</p>
+                <p class="version-subtitle">No install &middot; runs from any folder &middot; USB-friendly &middot; 731 KB &middot; ~1 GB after first run &middot; digitally signed</p>
+                <p class="sha256-line" translate="no">SHA256: ac535d7c5ff02008bdcb0ae9d035f85a4909c76c4ac1476e742a634eef9a6d50</p>
         <!-- SmartScreen Disclaimer -->
         <details class="disclaimer-collapsible smartscreen-disclaimer" id="smartscreen-disclaimer">
             <summary class="disclaimer-summary">
@@ -138,32 +138,54 @@
             </div>
         </details>
 
+        <!-- Update signatures notice (1.5.7.0) -->
+        <details class="disclaimer-collapsible smartscreen-disclaimer" id="update-signatures-notice">
+            <summary class="disclaimer-summary">
+                <span class="disclaimer-icon">ⓘ</span>
+                <span class="disclaimer-title">Every update is now signed twice</span>
+                <span class="disclaimer-badge">new</span>
+                <span class="disclaimer-chevron">›</span>
+            </summary>
+            <div class="disclaimer-body">
+                <p>From <span translate="no">v1.5.7.0</span>, the file the app reads to find updates carries two signatures: the one the app has checked until now (<span translate="no">Ed25519</span>) and a new post quantum one (<span translate="no">ML-DSA-87</span>, a NIST standard, <span translate="no">FIPS 204</span>). The app checks both before it trusts an update. Older versions keep checking the first one, so they still update as usual.</p>
+                <p>Why now: recent research has the industry moving to post quantum signatures. It is not an immediate threat. We are moving early so our updates stay trustworthy.</p>
+                <p><strong>Installed app:</strong> nothing to do. The update arrives as usual. From this version, the update link only opens pages on <span translate="no">egerena.com</span>; any other link opens the download page instead.</p>
+                <p><strong>Portable:</strong> download <span translate="no">v1.5.7.0</span> from this page. The portable does not check for updates on its own.</p>
+                <p>If an update ever fails to verify, download the app again from this page and check its SHA256 against the one shown here.</p>
+            </div>
+        </details>
+
 <div class="whats-new">
-                    <p class="whats-new-heading">What's New in <span translate="no">v1.5.6.0</span> — 12/02/2026</p>
-                    <p class="polish-label" translate="no">gotta go</p>
+                    <p class="whats-new-heading">What's New in <span translate="no">v1.5.7.0</span> — 12/09/2026</p>
+                    <p class="polish-label" translate="no">back home</p>
                     <ul>
-                        <li>Changed: Swapped the Fetch and Delete buttons in a Subscriptions channel. Delete still asks before it removes a channel.</li>
-                        <li>Changed: The question before a channel is removed now opens on Cancel, so pressing Enter by mistake keeps the channel.</li>
-                        <li>Changed: In the Subscriptions window, Escape now closes a question as Cancel.</li>
-                        <li>Fixed: In the Subscriptions window, a question that opens now cancels the one already open, so Delete only removes the channel its question names.</li>
-                        <li>Changed: Portable: When the app has to download its own Node.js, it now downloads 24.23.0, the version inside Electron. A Node.js 22.12 or newer that is already there is kept.</li>
-                        <li>Updated to Electron version 45.6.0.</li>
+                        <li>Security: Update feeds now carry a second, post quantum signature (ML-DSA-87), and the app checks both signatures before it trusts an update (the portable app does not check for updates).</li>
+                        <li>Security: The update link now opens only on egerena.com; any other link opens the download page instead.</li>
+                        <li>Updated: The installer now brings yt-dlp 2026.12.6 and its challenge solver 0.9.0.</li>
+                        <li>Updated: The installer now brings curl_cffi 0.17.1, the library that lets the app download from sites that check which browser is asking.</li>
+                        <li>Updated to Electron version 45.7.0.</li>
                     </ul>
                     <div class="release-video">
-                        <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_16x9_music.jpg" aria-describedby="release-caption">
-                            <source src="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4" type="video/mp4">
-                            Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
+                        <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.7.0_16x9_music.jpg" aria-describedby="release-caption">
+                            <source src="/apps/media/egm_downloader_v1.5.7.0_16x9_music.mp4" type="video/mp4">
+                            Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.7.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
                         </video>
-                        <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_9x16_music.jpg" aria-describedby="release-caption">
-                            <source src="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4" type="video/mp4">
-                            Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
+                        <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.7.0_9x16_music.jpg" aria-describedby="release-caption">
+                            <source src="/apps/media/egm_downloader_v1.5.7.0_9x16_music.mp4" type="video/mp4">
+                            Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.7.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
                         </video>
-                        <p class="tour-caption" id="release-caption">The release in 22 seconds. It has music and plays only when you press play.</p>
+                        <p class="tour-caption" id="release-caption">The release in 29 seconds. It has music and plays only when you press play.</p>
                     </div>
                 </div>
                 <details class="history-details">
                     <summary class="history-summary">Previous Updates</summary>
                     <div class="history-content">
+                        <div class="history-item">
+                            <p class="history-version"><span translate="no">v1.5.6.0</span> — <span translate="no">GOTTA GO</span> — 12/02/2026</p>
+                            <ul>
+                                <li>Fetch and Delete swapped in a Subscriptions channel, with Delete still asking before it removes a channel, the question before a channel is removed opening on Cancel, so pressing Enter by mistake keeps the channel, Escape closing a question in the Subscriptions window as Cancel, a question that opens cancelling the one already open, so Delete only removes the channel its question names, and the Electron runtime updated to v45.6.0</li>
+                            </ul>
+                        </div>
                         <div class="history-item">
                             <p class="history-version"><span translate="no">v1.5.5.0</span> — <span translate="no">SUDO, PLEASE</span> — 11/26/2026</p>
                             <ul>

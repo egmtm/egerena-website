@@ -2,7 +2,12 @@
 .bhero{padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:22px}
 .navl[aria-current="page"]{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .blist{display:flex;flex-direction:column;gap:20px;max-width:780px}
-.bcard{background:var(--surf);border:1.5px solid var(--line);border-radius:28px;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.bcard{background:var(--surf);border:1.5px solid var(--line);border-radius:28px;padding:16px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:center}
+.btext{display:flex;flex-direction:column;gap:10px;min-width:0;padding-inline-end:10px}
+.bcover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:4/3;border-radius:18px;padding:16px;text-decoration:none;text-align:center;background:radial-gradient(circle at 30% 20%,var(--acc2),transparent 60%),linear-gradient(150deg,var(--acc) 0%,var(--surf2) 100%);color:var(--fg);overflow:hidden}
+.bcover .logo{width:72px;height:72px}
+.bcover span{font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 1px 8px var(--bg)}
+@media (max-width:600px){.bcard{grid-template-columns:1fr}.bcover{aspect-ratio:16/9}.btext{padding:0 8px 8px}}
 .bline{font-size:13px;color:var(--mut)}
 .bcard h2{font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 .bcard h2 a{text-decoration:none}

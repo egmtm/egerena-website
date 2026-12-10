@@ -4,7 +4,8 @@ Usage:
     python3 tools/blog/build.py              build for the site (every post needs its date)
     python3 tools/blog/build.py --preview    a local look: a post dated "TBD" shows "Launch day" (never commit this)
 Each post is one file, tools/blog/posts/<slug>.html: a JSON header in an HTML comment (slug, title, description,
-date as YYYY-MM-DD, or "TBD" until the launch day), then the post body as plain HTML. Writes:
+date as YYYY-MM-DD, or "TBD" until the launch day, and an optional short "cover" text for the cover on the list page,
+the title when left out), then the post body as plain HTML. Writes:
     blog/index.html      the list of posts, newest first
     blog/<slug>.html     one page per post
     blog/feed.xml        the RSS feed (RSS 2.0), the same posts
@@ -77,6 +78,8 @@ for f in sorted((HERE / 'posts').glob('*.html')):
     else:
         d = date.fromisoformat(meta['date'])
         meta['when'], meta['d'] = '%s %d, %d' % (d.strftime('%b'), d.day, d.year), d
+    if 'cover' in meta and (not isinstance(meta['cover'], str) or not meta['cover'].strip()):
+        die('%s: "cover" must be a short text when it is given' % f.name)
     meta['body'] = read(f)[m.end():].strip('\n')
     if re.search(r'<script|<iframe|<img|<video|<audio|<embed|<object|<form|style=|on\w+=', meta['body'], re.I):
         die('%s: a post holds text, links and tables only (no scripts, frames, media, forms or inline styles)' % f.name)
@@ -185,10 +188,15 @@ def when(p):
 
 
 # ---------------------------------------------------------------- the list page
+# Each card has a cover drawn from the site's own logo and colors (no image file); it repeats the card's link,
+# so it is left out of the tab order and hidden from screen readers
 cards = '\n'.join(f'''        <article class="bcard">
-            <p class="bline mono">{when(p)}</p>
-            <h2><a href="/blog/{p['slug']}.html">{esc(p['title'])}</a></h2>
-            <p class="bdesc">{esc(p['description'])}</p>
+            <a class="bcover" href="/blog/{p['slug']}.html" tabindex="-1" aria-hidden="true"><svg class="logo" focusable="false"><use href="#halo"/></svg><span>{esc(p.get('cover', p['title']))}</span></a>
+            <div class="btext">
+                <p class="bline mono">{when(p)}</p>
+                <h2><a href="/blog/{p['slug']}.html">{esc(p['title'])}</a></h2>
+                <p class="bdesc">{esc(p['description'])}</p>
+            </div>
         </article>''' for p in posts)
 index_body = f'''
 <section class="wrap bhero">

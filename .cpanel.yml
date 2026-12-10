@@ -65,6 +65,7 @@ deployment:
     - /bin/mkdir -p ${DEPLOYPATH}themes/ja/
     - /bin/mkdir -p ${DEPLOYPATH}themes/ar/
     - /bin/mkdir -p ${DEPLOYPATH}blog/
+    - /bin/mkdir -p ${DEPLOYPATH}blog/covers/
 
     # ── Root files ──────────────────────────────────────────────
     - /bin/cp .htaccess ${DEPLOYPATH}
@@ -196,6 +197,7 @@ deployment:
     - /bin/cp blog/we-tried-tauri.html ${DEPLOYPATH}blog/
     - /bin/cp blog/blog.css ${DEPLOYPATH}blog/
     - /bin/cp blog/feed.xml ${DEPLOYPATH}blog/
+    - /bin/cp blog/covers/we-tried-tauri.jpg ${DEPLOYPATH}blog/covers/
 
     # ── /.well-known/ — security.txt (RFC 8615) ─────────────────
     - /bin/mkdir -p ${DEPLOYPATH}.well-known/

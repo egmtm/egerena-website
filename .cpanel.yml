@@ -64,6 +64,7 @@ deployment:
     - /bin/mkdir -p ${DEPLOYPATH}themes/ru/
     - /bin/mkdir -p ${DEPLOYPATH}themes/ja/
     - /bin/mkdir -p ${DEPLOYPATH}themes/ar/
+    - /bin/mkdir -p ${DEPLOYPATH}blog/
 
     # ── Root files ──────────────────────────────────────────────
     - /bin/cp .htaccess ${DEPLOYPATH}
@@ -188,6 +189,13 @@ deployment:
     - /bin/cp themes/ru/index.html ${DEPLOYPATH}themes/ru/
     - /bin/cp themes/ja/index.html ${DEPLOYPATH}themes/ja/
     - /bin/cp themes/ar/index.html ${DEPLOYPATH}themes/ar/
+
+    # ── /blog/ — the blog and its RSS feed ──
+    # tools/blog/ INTENTIONALLY EXCLUDED (repo only, the generator for these pages)
+    - /bin/cp blog/index.html ${DEPLOYPATH}blog/
+    - /bin/cp blog/we-tried-tauri.html ${DEPLOYPATH}blog/
+    - /bin/cp blog/blog.css ${DEPLOYPATH}blog/
+    - /bin/cp blog/feed.xml ${DEPLOYPATH}blog/
 
     # ── /.well-known/ — security.txt (RFC 8615) ─────────────────
     - /bin/mkdir -p ${DEPLOYPATH}.well-known/

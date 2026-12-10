@@ -9,6 +9,7 @@ the title when left out), then the post body as plain HTML. Writes:
     blog/index.html      the list of posts, newest first
     blog/<slug>.html     one page per post
     blog/feed.xml        the RSS feed (RSS 2.0), the same posts
+A post's share picture is blog/covers/<slug>.jpg when it exists (drawn by tools/blog/cover.py); otherwise the app icon.
 The site header and footer are copied from apps/egm-videos.html, so they stay the same as on the other pages.
 The blog is English only: no language menu, no hreflang, and i18n/build.py does not build it.
 blog/blog.css is written by hand. Run this after editing a post or the Videos page header or footer, then commit
@@ -131,9 +132,18 @@ V_SITE_JS = re.search(r'egm-downloader\.js\?v=(\w+)', vid).group(1)
 V_BLOG_CSS = ver(OUT / 'blog.css')
 
 
-def page(path, title, desc, og_type, body):
+def page(path, title, desc, og_type, body, cover=None):
     url = SITE_URL + path
     e = esc
+    if cover:
+        share = (f'<meta property="og:image" content="{SITE_URL}/blog/covers/{cover}.jpg?v={ver(OUT / "covers" / (cover + ".jpg"))}">\n'
+                 '    <meta property="og:image:width" content="1200">\n'
+                 '    <meta property="og:image:height" content="630">\n'
+                 f'    <meta property="og:image:alt" content="{e(title)}">\n'
+                 '    <meta name="twitter:card" content="summary_large_image">')
+    else:
+        share = ('<meta property="og:image" content="https://egerena.com/apps/egm-icon-512.png">\n'
+                 '    <meta name="twitter:card" content="summary">')
     return f'''<!DOCTYPE html>
 <html lang="en" data-mode="dark">
 <head>
@@ -147,8 +157,7 @@ def page(path, title, desc, og_type, body):
     <meta property="og:title" content="{e(title)}">
     <meta property="og:description" content="{e(desc)}">
     <meta property="og:url" content="{url}">
-    <meta property="og:image" content="https://egerena.com/apps/egm-icon-512.png">
-    <meta name="twitter:card" content="summary">
+    {share}
     <meta name="twitter:site" content="@EGMDownloader">
     <meta name="theme-color" content="#0d1117">
     <link rel="icon" type="image/png" sizes="16x16" href="/apps/egm-icon-16.png">
@@ -225,7 +234,8 @@ for p in posts:
 {body}{tm}
 </article>
 '''
-    written[p['slug'] + '.html'] = page('/blog/%s.html' % p['slug'], p['title'], p['description'], 'article', post_body)
+    cover = p['slug'] if (OUT / 'covers' / (p['slug'] + '.jpg')).exists() else None
+    written[p['slug'] + '.html'] = page('/blog/%s.html' % p['slug'], p['title'], p['description'], 'article', post_body, cover)
 
 # ---------------------------------------------------------------- the RSS feed (static; dates at noon UTC so the day reads the same everywhere)
 def rfc822(d):

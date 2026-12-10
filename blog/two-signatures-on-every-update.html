@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two signatures on every update: how 1.5.7.0 came together</title>
+    <meta name="description" content="From version 1.5.7.0, every update feed EGM Downloader reads carries two signatures: Ed25519 and the post quantum ML-DSA-87. Here is how that came together in about ten days.">
+    <meta name="author" content="egerena.com">
+    <link rel="canonical" href="https://egerena.com/blog/two-signatures-on-every-update.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Two signatures on every update: how 1.5.7.0 came together">
+    <meta property="og:description" content="From version 1.5.7.0, every update feed EGM Downloader reads carries two signatures: Ed25519 and the post quantum ML-DSA-87. Here is how that came together in about ten days.">
+    <meta property="og:url" content="https://egerena.com/blog/two-signatures-on-every-update.html">
+    <meta property="og:image" content="https://egerena.com/blog/covers/two-signatures-on-every-update.jpg?v=3bacf8dc43">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Two signatures on every update: how 1.5.7.0 came together">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@EGMDownloader">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="icon" type="image/png" sizes="16x16" href="/apps/egm-icon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/apps/egm-icon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/apps/egm-icon-192.png">
+    <link rel="apple-touch-icon" href="/apps/egm-icon-180.png">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=1">
+    <link rel="stylesheet" href="/apps/egm-downloader.css?v=13">
+    <link rel="stylesheet" href="/blog/blog.css?v=177f513c40">
+    <link rel="alternate" type="application/rss+xml" title="EGM Downloader Blog" href="/blog/feed.xml">
+    <script src="/apps/egm-downloader.js?v=9"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sr" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="halo" viewBox="28 12 456 456">
+<g stroke-linecap="round">
+<line class="h-ray" x1="256" y1="154" x2="256" y2="37" stroke-width="9" stroke-dasharray="15 18" opacity=".5"/>
+<line class="h-ray" x1="318" y1="172" x2="424" y2="66" stroke-width="7" stroke-dasharray="11 22" opacity=".32"/>
+<line class="h-ray" x1="194" y1="172" x2="88" y2="66" stroke-width="7" stroke-dasharray="11 22" opacity=".32"/>
+<line class="h-ray" x1="358" y1="216" x2="475" y2="168" stroke-width="5.5" stroke-dasharray="11 22" opacity=".18"/>
+<line class="h-ray" x1="154" y1="216" x2="37" y2="168" stroke-width="5.5" stroke-dasharray="11 22" opacity=".18"/>
+<line class="h-ray" x1="373" y1="186" x2="461" y2="110" stroke-width="3.5" stroke-dasharray="7 26" opacity=".1"/>
+<line class="h-ray" x1="139" y1="186" x2="51" y2="110" stroke-width="3.5" stroke-dasharray="7 26" opacity=".1"/>
+</g>
+<circle class="h-ring" cx="256" cy="230" r="146" stroke-width="5.5" stroke-dasharray="15 15" opacity=".45"/>
+<circle class="h-core" cx="256" cy="230" r="117"/>
+<circle class="h-edge" cx="256" cy="230" r="117" stroke-width="9"/>
+<text class="h-txt" x="256" y="252" font-size="80" font-weight="500" text-anchor="middle" letter-spacing="4">EGM</text>
+<line class="h-arrow" x1="256" y1="355" x2="256" y2="432" stroke-width="7.5" stroke-linecap="round"/>
+<path class="h-arrow" d="M216 410 L256 443 L296 410" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.2 0 3.7 1.2 5.6 3.4 1.9-2.2 3.4-3.4 5.6-3.4 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="page" id="top">
+
+<header class="wrap hdr">
+    <a class="brand" href="/apps/egm-downloader.html"><svg class="logo big" aria-hidden="true" focusable="false"><use href="#halo"/></svg><span>EGM Downloader</span></a>
+    <nav class="nav navhide" aria-label="Sections">
+        <a class="navl" href="/apps/egm-videos.html">Videos</a>
+        <a class="navl" href="/apps/egm-downloader.html#download">Download</a>
+        <a class="navl" href="/blog/" aria-current="page">Blog</a>
+        <a class="navl" href="https://github.com/egmtm/EGM-Downloader" target="_blank" rel="noopener noreferrer">GitHub<span class="stars" data-stars hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><b></b></span></a>
+    </nav>
+    <div class="hdr-end">
+        <button class="tg" id="modeBtn" type="button" aria-label="Switch to light mode" data-t-light="Switch to light mode" data-t-dark="Switch to dark mode">
+            <svg class="ic-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        </button>
+        <a class="btn btn-ink navhide" href="/apps/egm-downloader.html#download">Get it free</a>
+    </div>
+</header>
+
+<main id="main">
+
+<article class="wrap sec post">
+    <a class="back" href="/blog/">All posts</a>
+    <p class="bline mono"><time datetime="2026-12-10">Dec 10, 2026</time></p>
+    <h1>Two signatures on every update: how 1.5.7.0 came together</h1>
+    <p><strong>Short version:</strong> from version 1.5.7.0, every update feed EGM Downloader reads carries two signatures. One is the Ed25519 signature the app has always checked. The other is new: ML-DSA-87, a post quantum signature standardized by NIST as FIPS 204. Apps on 1.5.7.0 and later check both, and refuse an update if either one fails. Older versions keep checking the first one and keep updating as before. Nobody had to reinstall anything.</p>
+    <p>This post is the story of how that happened in about ten days: what pushed us, what we decided, how we built and checked it, and what is still on the list.</p>
+
+    <div class="bart" aria-hidden="true"><svg viewBox="0 0 360 170" width="360" height="170" focusable="false"><rect class="bf" x="110" y="20" width="110" height="130" rx="12"/><path class="bl" d="M128,46 h74"/><path class="bl" d="M128,62 h50"/><path class="bl" d="M128,78 h74"/><path class="bl" d="M128,94 h50"/><path class="bl" d="M128,110 h74"/><circle class="bf" cx="205" cy="128" r="24"/><path class="bk" d="M195.9,128.5 l6.2,6.2 l11.5,-12"/><circle class="bf" cx="240" cy="108" r="24"/><path class="bk" d="M230.9,108.5 l6.2,6.2 l11.5,-12"/></svg></div>
+    <h2>Why the update feed matters</h2>
+    <p>When the app checks for updates, it downloads a small file from egerena.com called a feed. The feed says which version is newest, what changed, where to download it, and the SHA-256 and size of that download. On Windows, the installed app downloads the update itself and checks it against that SHA-256 before starting it. On macOS and Linux, the app shows the update and opens the download page.</p>
+    <p>So the feed is the one file the app trusts to tell it what to install. That is why it has been signed since version 0.99.12, with Ed25519, and why every installed app checks that signature with a public key built into it. If someone could forge that signature, they could point the app at something we never released.</p>
+    <p>Ed25519 is elliptic curve cryptography. It is fast and has held up well, but it belongs to the family that a large enough quantum computer is expected to break. Until recently that sounded like a problem for later.</p>
+
+    <h2>What happened, Nov 30 to Dec 5</h2>
+    <p><strong>Nov 30.</strong> Researchers published new results on lattice problems, the math behind ML-KEM and ML-DSA, the newer post quantum standards. The Cryptography Incident Review Group reviewed them the same day. Its statement says the attack is far from practical against the standards: "Those earlier attacks are already far beyond practical reach, and the scale of the new attack is galactic." It also says "It is reasonable to expect that the attack will be improved in the near future." Its recommendations include "continuing the transition to post-quantum cryptography", choosing "the highest security level each application can support", and hybrids "that combine schemes based on different mathematical foundations", in systems that can swap schemes quickly.</p>
+    <p>Nothing broke that day. But two things stood out to us: the direction of travel, and the advice to build for change.</p>
+    <p><strong>Dec 2.</strong> Two statements came out on the same day.</p>
+    <ul>
+    <li>The Office of the National Cyber Director, the NSA and CISA published a joint statement. It says: "Recently, American SI companies have disclosed discoveries that impact the security of some cryptography currently in use." (SI is the statement's term for super intelligence.) Its assessment is "that recent SI advances do not present an immediate and widespread threat to that cryptography", and it calls on industry and government "to expeditiously upgrade our digital infrastructure and cybersecurity capabilities". It also points back to Executive Order 14412 of June, "Securing the Nation Against Advanced Cryptographic Attacks", which moves the country toward post quantum readiness.</li>
+    <li>Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle said: "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."</li>
+    </ul>
+    <p>Neither named an algorithm or set a deadline.</p>
+    <p><strong>Dec 3.</strong> Cloudflare, which carries our website, feeds and downloads, moved its own plan forward: "We are accelerating that plan to complete the work next year, 2027." Its reason: "AI-accelerated research has given us a second reason, and a reason to move faster."</p>
+    <p><strong>Dec 5.</strong> Anthropic and OpenAI published a joint statement. Researchers at both companies "found weaknesses in some of the cryptography that protects the internet." The statement says: "The weaknesses are in the underlying mathematics and have always existed." And: "These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public." Both companies said they were moving their own migration "from several years out to the first half of 2027".</p>
+    <p>Read together, the message was simple. The post quantum standards are the way forward, the older public key kind is where the concern is, and moving early beats moving late. None of these statements said what exactly is affected. We did not guess; we planned as if our elliptic curve signature could be the weak link.</p>
+
+    <h2>Taking stock first</h2>
+    <p>Before deciding anything, we wrote down every place cryptography holds the app and the release process together, and measured it on the builds we had actually shipped (1.5.6.0), not on our memory of them:</p>
+    <ul>
+    <li><strong>The update feed signature:</strong> Ed25519. This was the piece that was ours to change.</li>
+    <li><strong>Download checks:</strong> SHA-256, in the feeds and in the README on GitHub. Hashes are not in the at risk group. Quantum computers only weaken them modestly.</li>
+    <li><strong>Windows and Mac code signing:</strong> certificates from the Windows and Apple systems. Those move when Microsoft, Apple and the certificate authorities move.</li>
+    <li><strong>HTTPS:</strong> handled by Cloudflare, by Chromium inside Electron, and by the app's own Python. The app's Python and its Chromium already offer post quantum key exchange (X25519MLKEM768) when they connect. We measured that on Linux; Windows and macOS carry the same OpenSSL version.</li>
+    <li><strong>The app itself</strong> has no accounts and sends no user data, so there is very little for anyone to collect now and decrypt later.</li>
+    </ul>
+    <p>The most useful finding was that the library our app already ships, Python's <code>cryptography</code>, includes ML-DSA in every build we released, on Windows, macOS and Linux. So the new signature needed no new library in the update path.</p>
+
+    <h2>What we decided, and why</h2>
+    <p><strong>1. Add a second signature, don't swap the first.</strong><br>
+    If we had replaced Ed25519, every installed copy of the app would have refused the new feeds, and every user would have had to reinstall by hand. Instead each feed now carries both.</p>
+    <p>There was a detail that made this possible. Installed apps check Ed25519 over every field of the feed except the <code>signature</code> field itself. So a new field holding the new signature is simply covered by the old one, as long as the Ed25519 signature is made last. We tested that against the exact check older apps run, before writing any code: it accepts the new feed when Ed25519 comes last, and refuses it when the order is wrong or the new field is removed or changed.</p>
+    <p><strong>2. New apps require both signatures.</strong><br>
+    If a new app accepted a feed with Ed25519 alone, anyone able to forge Ed25519 could just delete the new signature, a downgrade. So from 1.5.7.0 the app requires both, and the list of required signatures is built into the app. It never comes from the feed.</p>
+    <p><strong>3. ML-DSA-87, the highest level.</strong><br>
+    ML-DSA comes in three sizes. We took the largest, ML-DSA-87, as the CIRG statement advises. The cost is size: the signature is 4,627 bytes, and our feeds grew to about 13 to 16 KB. An app reads them once in a while, so that hardly matters.</p>
+    <p><strong>4. Each signature names its platform.</strong><br>
+    ML-DSA lets a signature carry a context. Each feed is signed with its own: <code>egm-feed:windows</code>, <code>egm-feed:portable</code>, <code>egm-feed:mac</code> and <code>egm-feed:linux</code>. A Windows app now refuses the Mac feed, even though both are signed with the same key. Before, all four feeds were interchangeable as far as the signature went.</p>
+    <p><strong>5. While we were in there.</strong></p>
+    <ul>
+    <li><strong>Update links stay on egerena.com.</strong> On every platform, the link the update window opens must start with <code>https://egerena.com/</code>; anything else falls back to the download page.</li>
+    <li><strong>The version number must look like a version number.</strong> It may hold only digits and dots, two to five numbers. Anything else, and the update check stops. This came from one of our reviews.</li>
+    </ul>
+    <p><strong>6. Tell people before it happens.</strong><br>
+    We put a notice on the download pages ahead of the release, in case the upgrade path broke for anyone. It didn't.</p>
+
+    <div class="bart" aria-hidden="true"><svg viewBox="0 0 360 170" width="360" height="170" focusable="false"><circle class="bf" cx="120" cy="85" r="30"/><path class="bk" d="M108.6,85.6 l7.8,7.8 l14.4,-15"/><circle class="bf" cx="180" cy="85" r="30"/><path class="bk" d="M168.6,85.6 l7.8,7.8 l14.4,-15"/><circle class="bf" cx="240" cy="85" r="30" stroke-dasharray="5 5"/><path class="bl" d="M60,85 h22 M278,85 h22"/></svg></div>
+    <h2>Room for a third signature</h2>
+    <p>We designed this so it can grow without stranding anyone.</p>
+    <p>The ML-DSA signature covers the feed <strong>without every top level field whose name starts with <code>signature</code></strong>. That one rule means a third signature can be added later, in its own field, and apps on 1.5.7.0 will still accept the feed: they check their two signatures and ignore the third. Ed25519 still goes last, over everything. We tested this too, with a stand in third signature in each possible position, before the rule was fixed in the app. The rule can never change in apps that are already installed, so it had to be right the first time.</p>
+    <p>The likely candidate for that third signature is <strong>SLH-DSA</strong>, NIST's hash based post quantum signature (FIPS 205). It rests only on hash functions, the same ground our SHA-256 checks already stand on, and not on lattices like ML-DSA. That is exactly the kind of "different mathematical foundations" CIRG suggests combining. The <code>cryptography</code> library we ship does not include SLH-DSA yet, and we would rather not add an unreviewed library to the update path. So we are watching for the day it lands.</p>
+    <p>If that day comes:</p>
+    <ol>
+    <li>Our signing tool adds the third signature to every feed.</li>
+    <li>A new app version requires all three.</li>
+    <li>Apps on 1.5.7.0 keep working throughout, on the two they know.</li>
+    </ol>
+    <p>The same approach works in reverse, if a signature ever needs to retire. Say Ed25519 is broken one day. Apps on 1.5.7.0 stay safe right away, because a forged Ed25519 signature alone opens nothing: ML-DSA must pass too. Retiring Ed25519 for good would take a staged rollout:</p>
+    <ol>
+    <li>a version that no longer needs it;</li>
+    <li>time for people to update;</li>
+    <li>only then, feeds without it.</li>
+    </ol>
+    <p>We have no plans for that today.</p>
+
+    <h2>How we built and checked it</h2>
+    <p>Decisions came first, then code. Most of the speed came from that order.</p>
+    <ul>
+    <li><strong>The signing tool</strong> makes both signatures in a fixed order and checks the result four ways before it writes anything:
+    <ul>
+    <li>the keys are the expected ones;</li>
+    <li>each signature verifies under its own platform label only;</li>
+    <li>the content did not change;</li>
+    <li>the check that older apps run still accepts the feed.</li>
+    </ul>
+    If any check fails, it writes nothing, so it can never produce a feed with one signature. The tool was reviewed on its own before it was ever used for real.</li>
+    <li><strong>The app side:</strong> the new check is in the Windows, macOS and Linux apps, with tests that try every way we could think of to get a bad feed through. That includes swapped signatures, a missing field, feeds from another platform, a signature one byte too long or short, and odd links and versions. We also break the code on purpose and confirm the tests notice.</li>
+    <li><strong>Independent reviews:</strong> two full code reviews and an external security review before release day, plus a final review before the release candidate. Each finding was either fixed with a test, or written down with the reason we accepted it.</li>
+    <li><strong>Real hardware:</strong> the release candidate went through a 22 step test sheet on Windows, macOS and Linux (AppImage, .deb and .rpm). That covered installing, updating, the new feed check with real signatures, and the Electron changes in this release. 22 of 22 passed.</li>
+    <li><strong>Before the feeds went live:</strong> we ran each release build's own check against the four freshly signed feeds. Each app had to accept its own feed and refuse the other three, and the check in older versions had to accept all four. Only then were the feeds published.</li>
+    <li><strong>After the release:</strong> a live check of everything on the site. The feeds on the server had to be byte for byte the ones we checked; all six downloads had to match their published SHA-256; and there was a real download through the Linux app while recording which hosts it contacted. Then an external security review of the live release, which found nothing to fix.</li>
+    <li><strong>One more thing it caught:</strong> while reviewing the Mac build, we found that the macOS app had been shipping without its third party notices file since 1.5.3.2. It was listed but never packed. That is fixed in 1.5.7.0.</li>
+    </ul>
+
+    <h2>What made it fast</h2>
+    <p>Ten days from the first statement to a release sounds quick for a change to how updates are trusted. It felt calm, for three reasons.</p>
+    <ul>
+    <li><strong>We took stock before we decided.</strong> Measuring the shipped builds first meant the decisions were made on facts, not assumptions.</li>
+    <li><strong>We decided before we coded.</strong> By the time code was written, the hard questions were settled: two signatures or one, which algorithm, which order, what the app requires, and what happens to older versions.</li>
+    <li><strong>The release process is written down.</strong> Every step of a release follows a written runbook that records how the last release was actually done. New steps are marked as new until a release has run them. Release day was execution, not improvisation.</li>
+    </ul>
+    <p>None of this was rushed. Every review we planned happened, and nothing experimental shipped.</p>
+
+    <h2>What this doesn't cover yet</h2>
+    <p>Being honest about the edges matters as much as the change itself.</p>
+    <ul>
+    <li><strong>First installs</strong> don't touch the feed. A new download relies on HTTPS, on Windows and Apple code signing, and on the SHA-256 published in our README on GitHub. That README hash, hosted away from our own site, is the strongest anchor we have, and checking it is worth the minute.</li>
+    <li><strong>Third party downloads</strong> the app fetches, like yt-dlp updates from PyPI, ffmpeg and Deno, rely on HTTPS. Post quantum key exchange protects those connections from being read later. It does not protect against a forged certificate, which needs post quantum certificates. That part depends on the wider internet moving, and it is on our list.</li>
+    <li><strong>The Windows portable</strong> doesn't check for updates at all. Each new version is downloaded from the site.</li>
+    <li><strong>Windows and Mac code signing</strong> follow Microsoft's and Apple's timelines, not ours.</li>
+    </ul>
+
+    <div class="bart" aria-hidden="true"><svg viewBox="0 0 360 170" width="360" height="170" focusable="false"><rect class="bf" x="100" y="25" width="100" height="120" rx="12"/><path class="bl" d="M118,51 h64"/><path class="bl" d="M118,67 h40"/><path class="bl" d="M118,83 h64"/><path class="bl" d="M118,99 h40"/><path class="bl" d="M118,115 h64"/><circle class="bf" cx="215" cy="95" r="32"/><path class="bh" d="M238,118 l26,26"/><circle class="bf" cx="215" cy="95" r="18"/><path class="bk" d="M208.2,95.4 l4.7,4.7 l8.6,-9"/></svg></div>
+    <h2>Check it yourself</h2>
+    <ul>
+    <li>The ML-DSA-87 public key is in the repository at <code>keys/egm_manifest_mldsa87_public.pem</code>, and its SHA-256 is printed in the README on GitHub.</li>
+    <li>SECURITY.md has a section, "Signed Update Feeds", describing both signatures and what each version checks.</li>
+    <li>The feeds themselves are public files on egerena.com. Anyone can verify both signatures with Python's <code>cryptography</code> library, version 48 or newer.</li>
+    </ul>
+    <p>If an update ever fails to verify, please don't work around it. Download the app again from egerena.com, check it against the SHA-256 in the README, and let us know.</p>
+    <p class="tm">Electron is a trademark of the OpenJS Foundation. TAURI is a trademark of The Tauri Programme within the Commons Conservancy. <a href="https://tauri.app/" target="_blank" rel="noopener noreferrer">https://tauri.app/</a></p>
+</article>
+
+</main>
+
+<footer class="wrap foot">
+    <div class="foot-top">
+        <a class="foot-brand" href="/apps/egm-downloader.html"><svg class="logo mid" aria-hidden="true" focusable="false"><use href="#halo"/></svg><span>EGM Downloader</span></a>
+        <nav class="foot-nav" aria-label="Elsewhere">
+            <a class="navl" href="/apps/egm-videos.html">Videos</a>
+            <a class="navl" href="/themes/">Themes</a>
+            <a class="navl" href="https://github.com/egmtm/EGM-Downloader" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="navl" href="https://x.com/EGMDownloader" target="_blank" rel="noopener noreferrer">@EGMDownloader on X</a>
+            <a class="navl" href="https://www.instagram.com/egmdownloader" target="_blank" rel="noopener noreferrer">@EGMDownloader on Instagram</a>
+        </nav>
+    </div>
+    <p class="legal">EGM Downloader is designed for lawful use: download content you own, have rights to, or that is freely available under Creative Commons or public domain licenses. Many platforms restrict downloading in their terms of service, so check the rules for anything you download. Open source under AGPL-3.0, provided as is.</p>
+    <p class="copy mono">© 2003-2026 egerena.com</p>
+</footer>
+
+</div>
+<button type="button" id="egm-top" class="egm-top" aria-label="Back to top" title="Back to top" hidden></button>
+<script src="/apps/egm-top.js?v=1" data-look="egm"></script>
+</body>
+</html>

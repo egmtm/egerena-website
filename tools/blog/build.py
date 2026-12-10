@@ -4,7 +4,8 @@ Usage:
     python3 tools/blog/build.py              build for the site (every post needs its date)
     python3 tools/blog/build.py --preview    a local look: a post dated "TBD" shows "Launch day" (never commit this)
 Each post is one file, tools/blog/posts/<slug>.html: a JSON header in an HTML comment (slug, title, description,
-date as YYYY-MM-DD, or "TBD" until the launch day, and an optional short "cover" text for the cover on the list page,
+date as YYYY-MM-DD, or "TBD" until the launch day, an optional "time" as HH:MM at UTC-05:00 (07:00 when left out,
+which is noon UTC; it orders posts of the same day and dates the feed), and an optional short "cover" text for the cover on the list page,
 the title when left out), then the post body as plain HTML. Writes:
     blog/index.html      the list of posts, newest first
     blog/<slug>.html     one page per post
@@ -23,7 +24,7 @@ import re
 import sys
 from datetime import date
 from email.utils import format_datetime
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent.parent
@@ -60,7 +61,34 @@ def ver(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()[:10]
 
 
+# ---------------------------------------------------------------- illustrations
+# A line <!--art:name--> in a post is replaced by tools/blog/art/<name>.svg, inline and decorative (hidden from
+# screen readers, no motion). The drawings hold plain shapes only; their colors come from blog.css, so they follow
+# the site's light, dark and themes. Nothing new is served: no image files, no other hosts.
+ART_TAGS = {'svg', 'path', 'circle', 'rect'}
+ART_ATTRS = {'viewBox', 'width', 'height', 'focusable', 'class', 'd', 'cx', 'cy', 'r', 'x', 'y', 'rx', 'stroke-dasharray'}
+
+
+def art(name, fname):
+    p = HERE / 'art' / (name + '.svg')
+    if not p.is_file():
+        die('%s: no illustration tools/blog/art/%s.svg' % (fname, name))
+    s = read(p).strip()
+    if not (s.startswith('<svg ') and s.endswith('</svg>')) or re.sub(r'<[^>]*>', '', s).strip():
+        die('art/%s.svg: one <svg> of shapes, with no text' % name)
+    for tag, attrs in re.findall(r'<(/?[a-zA-Z]+)([^>]*)>', s):
+        if tag.lstrip('/') not in ART_TAGS:
+            die('art/%s.svg: <%s> is not allowed (only %s)' % (name, tag.lstrip('/'), ', '.join(sorted(ART_TAGS))))
+        if re.sub(r'\s*([a-zA-Z-]+)="[^"<>]*"|\s*/$', '', attrs).strip():
+            die('art/%s.svg: unexpected markup in <%s>' % (name, tag))
+        for a in re.findall(r'([a-zA-Z-]+)="', attrs):
+            if a not in ART_ATTRS:
+                die('art/%s.svg: the attribute %s is not allowed' % (name, a))
+    return '<div class="bart" aria-hidden="true">%s</div>' % s
+
+
 # ---------------------------------------------------------------- posts
+TZ = timezone(timedelta(hours=-5))  # post times are written at UTC-05:00
 posts = []
 for f in sorted((HERE / 'posts').glob('*.html')):
     m = re.match(r'<!--(\{.*?\})-->\n', read(f), re.S)
@@ -78,7 +106,11 @@ for f in sorted((HERE / 'posts').glob('*.html')):
         meta['when'], meta['d'] = 'Launch day', None
     else:
         d = date.fromisoformat(meta['date'])
-        meta['when'], meta['d'] = '%s %d, %d' % (d.strftime('%b'), d.day, d.year), d
+        t = meta.get('time', '07:00')
+        if not isinstance(t, str) or not re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d', t):
+            die('%s: "time" must be HH:MM (24 hours, UTC-05:00)' % f.name)
+        meta['when'] = '%s %d, %d' % (d.strftime('%b'), d.day, d.year)
+        meta['d'] = datetime(d.year, d.month, d.day, int(t[:2]), int(t[3:]), tzinfo=TZ)
     if 'cover' in meta and (not isinstance(meta['cover'], str) or not meta['cover'].strip()):
         die('%s: "cover" must be a short text when it is given' % f.name)
     meta['body'] = read(f)[m.end():].strip('\n')
@@ -87,10 +119,13 @@ for f in sorted((HERE / 'posts').glob('*.html')):
     for u in re.findall(r'href="([^"]+)"', meta['body']):
         if not u.startswith(('https://', '/')):
             die('%s: links must be https:// or start with /: %s' % (f.name, u))
+    meta['body'] = re.sub(r'^<!--art:([a-z0-9-]+)-->$', lambda a: art(a.group(1), f.name), meta['body'], flags=re.M)
+    if '<!--art' in meta['body']:
+        die('%s: an illustration marker must be a line of its own: <!--art:name-->' % f.name)
     posts.append(meta)
 if not posts:
     die('no posts in tools/blog/posts/')
-posts.sort(key=lambda p: (p['date'] == 'TBD', p['date'], p['slug']), reverse=True)  # newest first, undated drafts on top
+posts.sort(key=lambda p: (p['d'] is None, p['d'].timestamp() if p['d'] else 0, p['slug']), reverse=True)  # newest first, undated drafts on top
 
 # ---------------------------------------------------------------- site chrome (the same header and footer as the Videos page)
 vid = read(SITE / 'apps' / 'egm-videos.html')
@@ -237,9 +272,9 @@ for p in posts:
     cover = p['slug'] if (OUT / 'covers' / (p['slug'] + '.jpg')).exists() else None
     written[p['slug'] + '.html'] = page('/blog/%s.html' % p['slug'], p['title'], p['description'], 'article', post_body, cover)
 
-# ---------------------------------------------------------------- the RSS feed (static; dates at noon UTC so the day reads the same everywhere)
+# ---------------------------------------------------------------- the RSS feed (static; each post's date and time at UTC-05:00)
 def rfc822(d):
-    return format_datetime(datetime(d.year, d.month, d.day, 12, 0, tzinfo=timezone.utc), usegmt=True)
+    return format_datetime(d)
 
 
 dated = [p for p in posts if p['d'] is not None]

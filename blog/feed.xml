@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>EGM Downloader Blog</title>
+    <link>https://egerena.com/blog/</link>
+    <atom:link href="https://egerena.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Behind the scenes of EGM Downloader, the free and open source media downloader for Windows, macOS and Linux.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>We tried Tauri. We're staying on Electron.</title>
+      <link>https://egerena.com/blog/we-tried-tauri.html</link>
+      <guid isPermaLink="true">https://egerena.com/blog/we-tried-tauri.html</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>We tested EGM Downloader on Tauri 2 to see if it could replace Electron. It ran, and the downloads got smaller, but the trade was not worth it. Here is what we found.</description>
+    </item>
+  </channel>
+</rss>

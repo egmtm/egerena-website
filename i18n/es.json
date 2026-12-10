@@ -217,7 +217,8 @@
     "macOS 13 Ventura or later, Apple Silicon": "macOS 13 Ventura o posterior, Apple Silicon",
     "wardrobe.": "guardarropa.",
     "…and 1000+ more, powered by yt-dlp.": "…y más de 1000 sitios, gracias a yt-dlp.",
-    "← Back to app": "← Volver a la app"
+    "← Back to app": "← Volver a la app",
+    "Blog": "Blog"
   },
   "_held_back": {
     "_comment": "Translations for the themes window sidebar labels. The app shows these in English today, so the page does too (they are listed in i18n/keep.txt). If the app starts translating them, move these into strings and remove the English words from keep.txt.",

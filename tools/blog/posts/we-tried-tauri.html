@@ -1,0 +1,35 @@
+<!--{
+  "slug": "we-tried-tauri",
+  "title": "We tried Tauri. We're staying on Electron.",
+  "description": "We tested EGM Downloader on Tauri 2 to see if it could replace Electron. It ran, and the downloads got smaller, but the trade was not worth it. Here is what we found.",
+  "date": "2026-12-10"
+}-->
+<p>EGM Downloader runs on Electron, which ships its own copy of Chromium inside the app. Tauri is a newer way to build desktop apps: it uses the web view that is already on your system instead of bringing a browser along, so apps come out smaller. In November we tested whether EGM Downloader could move to Tauri 2. Short answer: it runs, but not one to one, and the trade was not worth it. Here is what we found.</p>
+
+<h2>What we built</h2>
+<p>A throwaway Linux test build that put the app's real backend and real interface inside Tauri 2.12.7. Themes worked, Arabic with its right to left layout worked, the Theme Creator worked, and a download finished. Nothing from the test went into the app.</p>
+
+<h2>What we would gain</h2>
+<p>Smaller downloads, measured on our Linux builds that week:</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Linux package</th><th scope="col">Electron</th><th scope="col">Tauri</th></tr></thead>
+<tbody>
+<tr><th scope="row">.deb</th><td>144.4 MB</td><td>95.0 MB</td></tr>
+<tr><th scope="row">AppImage</th><td>181.6 MB</td><td>134.2 MB</td></tr>
+</tbody>
+</table></div>
+
+<h2>What we would lose</h2>
+<ol>
+<li><strong>The Linux sandbox.</strong> Since v1.5.5.0 the .deb and .rpm run the app's interface inside Chromium's sandbox, as the Windows and Mac apps do. In the Tauri build, the process that draws the interface had no system call filter, no namespaces of its own, and could read the home folder. We found no setting to turn a sandbox on in wry 0.57.4, the library Tauri uses for its web view.</li>
+<li><strong>One engine to test.</strong> Today the app ships one Chromium on every platform. Tauri uses the system's own engine instead: WebView2 on Windows, WKWebView on macOS and WebKitGTK on Linux. That is three engines to test, and WebKitGTK alone already showed us three differences: dropdown lists we could not read, clipboard access refused, and AVIF images that did not show.</li>
+<li><strong>Our privacy promise on Windows.</strong> <a href="https://learn.microsoft.com/microsoft-edge/webview2/concepts/data-privacy" target="_blank" rel="noopener noreferrer">Microsoft's WebView2 documentation</a> says it collects required and optional diagnostic data, and that the Windows diagnostic setting controls the optional part. The app promises no tracking, and we want that to stay true without small print.</li>
+<li><strong>Reach on Linux.</strong> Tauri needs libwebkit2gtk 4.1 on the system, and the AppImage would need a newer glibc than the 2.25 it needs today.</li>
+</ol>
+<p>Memory did not get better either: at idle the Tauri build used 443 MB against 312 MB for Electron, on one Linux machine without a GPU.</p>
+
+<h2>The decision</h2>
+<p>Smaller downloads alone were not a reason to give up the Linux sandbox, test three engines or reword our privacy promise. We are staying on Electron.</p>
+
+<h2>One good thing that came out of it</h2>
+<p>The test found a bug that had nothing to do with Tauri: a direct link to a video file could keep showing Fetching quality forever. That one is fixed since v1.5.5.0.</p>

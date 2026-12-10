@@ -151,10 +151,10 @@
         <div class="glass-card">
             <section class="section">
                 <div class="download-section">
-                <h3 translate="no">📦 EGM Downloader 1.5.6.0</h3>
+                <h3 translate="no">📦 EGM Downloader 1.5.7.0</h3>
                 <a href="https://egerena.com/apps/EGMdM.zip" class="download-btn">Download</a>
                 <p class="version-subtitle" style="text-align:center;margin-top:4px">145 MB &middot; ~300 MB after install &middot; near instant startup</p>
-                <p class="sha256-line" translate="no">SHA256: d6cfc6eadd677f42b077799b7999b87ae4dfe3c8f8f5a3c9d67fc2da98733e33</p>
+                <p class="sha256-line" translate="no">SHA256: 5a5ef8c8b46dca4c24f590a5fed21ee0ee8b96942c9dd17b5b97cc4caea6da57</p>
 
                 <!-- Apple Notarization Trust Signal -->
                 <details class="disclaimer-collapsible apple-trust-signal" id="apple-trust-signal">
@@ -169,30 +169,50 @@
                     </div>
                 </details>
 
+                <!-- Update signatures notice (1.5.7.0) -->
+                <details class="disclaimer-collapsible apple-trust-signal" id="update-signatures-notice">
+                    <summary class="disclaimer-summary">
+                        <span class="disclaimer-icon apple-icon">ⓘ</span>
+                        <span class="disclaimer-title">Every update is now signed twice</span>
+                        <span class="disclaimer-chevron">›</span>
+                    </summary>
+                    <div class="disclaimer-body">
+                        <p>From <span translate="no">v1.5.7.0</span>, the file the app reads to find updates carries two signatures: the one the app has checked until now (<span translate="no">Ed25519</span>) and a new post quantum one (<span translate="no">ML-DSA-87</span>, a NIST standard, <span translate="no">FIPS 204</span>). The app checks both before it trusts an update. Older versions keep checking the first one, so they still update as usual.</p>
+                        <p>Why now: recent research has the industry moving to post quantum signatures. It is not an immediate threat. We are moving early so our updates stay trustworthy.</p>
+                        <p><strong>What you do:</strong> install <span translate="no">v1.5.7.0</span> as usual, from the link the app shows or from this page. From this version, the update link only opens pages on <span translate="no">egerena.com</span>; any other link opens the download page instead.</p>
+                        <p>If an update ever fails to verify, download the app again from this page and check its SHA256 against the one shown here.</p>
+                    </div>
+                </details>
+
 <p class="whats-new-content">
-                    <strong>What's New in <span translate="no">1.5.6.0</span> — 12/02/2026:</strong><br>
-<em class="polish-label" translate="no">gotta go</em><br><br>
-                    • Changed: Swapped the Fetch and Delete buttons in a Subscriptions channel. Delete still asks before it removes a channel.<br>
-                    • Changed: The question before a channel is removed now opens on Cancel, so pressing Enter by mistake keeps the channel.<br>
-                    • Changed: In the Subscriptions window, Escape now closes a question as Cancel.<br>
-                    • Fixed: In the Subscriptions window, a question that opens now cancels the one already open, so Delete only removes the channel its question names.<br>
-                    • Updated to Electron version 45.6.0.
+                    <strong>What's New in <span translate="no">1.5.7.0</span> — 12/09/2026:</strong><br>
+<em class="polish-label" translate="no">back home</em><br><br>
+                    • Security: Update feeds now carry a second, post quantum signature (ML-DSA-87), and the app checks both signatures before it trusts an update (the portable app does not check for updates).<br>
+                    • Security: The update link now opens only on egerena.com; any other link opens the download page instead.<br>
+                    • Fixed: THIRD_PARTY_NOTICES.txt is now in the app, as the v1.5.3.2 notes said. The Mac builds since then left it out by mistake.<br>
+                    • Updated: yt-dlp 2026.12.6 and its challenge solver 0.9.0 now come with the app.<br>
+                    • Updated: curl_cffi 0.17.1, the library that lets the app download from sites that check which browser is asking, now comes with the app.<br>
+                    • Updated to Electron version 45.7.0.
                 </p>
                 <div class="release-video">
-                    <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_16x9_music.jpg" aria-describedby="release-caption">
-                        <source src="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4" type="video/mp4">
-                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
+                    <video class="tour-video tour-wide" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.7.0_16x9_music.jpg" aria-describedby="release-caption">
+                        <source src="/apps/media/egm_downloader_v1.5.7.0_16x9_music.mp4" type="video/mp4">
+                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.7.0_16x9_music.mp4">Open the release video as an MP4 file.</a>
                     </video>
-                    <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.6.0_9x16_music.jpg" aria-describedby="release-caption">
-                        <source src="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4" type="video/mp4">
-                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.6.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
+                    <video class="tour-video tour-tall" controls preload="none" playsinline poster="/apps/media/egm_downloader_v1.5.7.0_9x16_music.jpg" aria-describedby="release-caption">
+                        <source src="/apps/media/egm_downloader_v1.5.7.0_9x16_music.mp4" type="video/mp4">
+                        Your browser can't play this video. <a href="/apps/media/egm_downloader_v1.5.7.0_9x16_music.mp4">Open the release video as an MP4 file.</a>
                     </video>
-                    <p class="tour-caption" id="release-caption">The release in 22 seconds. It has music and plays only when you press play.</p>
+                    <p class="tour-caption" id="release-caption">The release in 29 seconds. It has music and plays only when you press play.</p>
                 </div>
 
                 <details class="history-details">
                     <summary class="history-summary">▼ Previous Updates</summary>
                     <div class="history-content">
+                        <p class="history-item">
+                            <strong><span translate="no">v1.5.6.0</span> — <span translate="no">GOTTA GO</span> — 12/02/2026:</strong><br>
+                            • Fetch and Delete swapped in a Subscriptions channel, with Delete still asking before it removes a channel, the question before a channel is removed opening on Cancel, so pressing Enter by mistake keeps the channel, Escape closing a question in the Subscriptions window as Cancel, a question that opens cancelling the one already open, so Delete only removes the channel its question names, and the Electron runtime updated to v45.6.0
+                        </p>
                         <p class="history-item">
                             <strong><span translate="no">v1.5.5.0</span> — <span translate="no">SUDO, PLEASE</span> — 11/26/2026:</strong><br>
                             • MP4 · H.265 video output, under MP4 · H.264 in the Video list, with a video that is already H.265 kept as it is and any other video converted after the download, on a supported GPU when there is one, Upscale working on videos recorded with a rotation, like many phone videos, a direct link to a video file no longer showing Fetching quality and downloaded in your chosen format, and the Electron runtime updated to v45.5.0

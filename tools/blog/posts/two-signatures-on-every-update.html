@@ -16,7 +16,7 @@
 <p>Ed25519 is elliptic curve cryptography. It is fast and has held up well, but it belongs to the family that a large enough quantum computer is expected to break. Until recently that sounded like a problem for later.</p>
 
 <h2>What happened, Nov 30 to Dec 5</h2>
-<p><strong>Nov 30.</strong> Researchers published new results on lattice problems, the math behind ML-KEM and ML-DSA, the newer post quantum standards. The Cryptography Incident Review Group reviewed them the same day. Its statement says the attack is far from practical against the standards: "Those earlier attacks are already far beyond practical reach, and the scale of the new attack is galactic." It also says "It is reasonable to expect that the attack will be improved in the near future." Its recommendations include "continuing the transition to post-quantum cryptography", choosing "the highest security level each application can support", and hybrids "that combine schemes based on different mathematical foundations", in systems that can swap schemes quickly.<sup class="ref"><a href="#source-1" aria-label="Source 1">1</a></sup></p>
+<p><strong>Nov 30.</strong> Researchers published new results on lattice problems, the math behind ML-KEM and ML-DSA, the newer post quantum standards. The Cryptography Incident Review Group (CIRG) reviewed them the same day. Its statement says the attack is far from practical against the standards: "Those earlier attacks are already far beyond practical reach, and the scale of the new attack is galactic." It also says "It is reasonable to expect that the attack will be improved in the near future." Its recommendations include "continuing the transition to post-quantum cryptography", choosing "the highest security level each application can support", and hybrids "that combine schemes based on different mathematical foundations", in systems that can swap schemes quickly.<sup class="ref"><a href="#source-1" aria-label="Source 1">1</a></sup></p>
 <p>Nothing broke that day. But two things stood out to us: the direction of travel, and the advice to build for change.</p>
 <p><strong>Dec 2.</strong> Two statements came out on the same day.</p>
 <ul>
@@ -32,8 +32,8 @@
 <p>Before deciding anything, we wrote down every place cryptography holds the app and the release process together, and measured it on the builds we had actually shipped (1.5.6.0), not on our memory of them:</p>
 <ul>
 <li><strong>The update feed signature:</strong> Ed25519. This was the piece that was ours to change.</li>
-<li><strong>Download checks:</strong> SHA-256, in the feeds and in the README on GitHub. Hashes are not in the at risk group. Quantum computers only weaken them modestly.</li>
-<li><strong>Windows and Mac code signing:</strong> certificates from the Windows and Apple systems. Those move when Microsoft, Apple and the certificate authorities move.</li>
+<li><strong>Download checks:</strong> SHA-256, in the feeds and in the README on GitHub. Hashes are not part of the public key family at risk; quantum computers only weaken them modestly.</li>
+<li><strong>Windows and macOS code signing:</strong> certificates from the Windows and Apple systems. Those move when Microsoft, Apple and the certificate authorities move.</li>
 <li><strong>HTTPS:</strong> handled by Cloudflare, by Chromium inside Electron, and by the app's own Python. The app's Python and its Chromium already offer post quantum key exchange (X25519MLKEM768) when they connect. We measured that on Linux; Windows and macOS carry the same OpenSSL version.</li>
 <li><strong>The app itself</strong> has no accounts and sends no user data, so there is very little for anyone to collect now and decrypt later.</li>
 </ul>
@@ -48,7 +48,7 @@ If a new app accepted a feed with Ed25519 alone, anyone able to forge Ed25519 co
 <p><strong>3. ML-DSA-87, the highest level.</strong><br>
 ML-DSA comes in three sizes. We took the largest, ML-DSA-87, as the CIRG statement advises. The cost is size: the signature is 4,627 bytes, and our feeds grew to about 13 to 16 KB. An app reads them once in a while, so that hardly matters.</p>
 <p><strong>4. Each signature names its platform.</strong><br>
-ML-DSA lets a signature carry a context. Each feed is signed with its own: <code>egm-feed:windows</code>, <code>egm-feed:portable</code>, <code>egm-feed:mac</code> and <code>egm-feed:linux</code>. The portable's feed is signed too, even though the portable app itself doesn't read it. A Windows app now refuses the Mac feed, even though both are signed with the same key. Before, all four feeds were interchangeable as far as the signature went.</p>
+ML-DSA lets a signature carry a context. Each feed is signed with its own: <code>egm-feed:windows</code>, <code>egm-feed:portable</code>, <code>egm-feed:mac</code> and <code>egm-feed:linux</code>. The portable's feed is signed too, even though the portable app itself doesn't read it. A Windows app now refuses the macOS feed, even though both are signed with the same key. Before, all four feeds were interchangeable as far as the signature went.</p>
 <p><strong>5. While we were in there.</strong></p>
 <ul>
 <li><strong>Update links stay on egerena.com.</strong> On every platform, the link the update window opens must start with <code>https://egerena.com/</code>; anything else falls back to the download page.</li>
@@ -60,7 +60,7 @@ We put a notice on the download pages ahead of the release, in case the upgrade 
 <!--art:room-for-a-third-->
 <h2>Room for a third signature</h2>
 <p>We designed this so it can grow without stranding anyone.</p>
-<p>The ML-DSA signature covers the feed <strong>without every top level field whose name starts with <code>signature</code></strong>. That one rule means a third signature can be added later, in its own field, and apps on 1.5.7.0 will still accept the feed: they check their two signatures and ignore the third. Ed25519 still goes last, over everything. We tested this too, with a stand in third signature in each possible position, before the rule was fixed in the app. The rule can never change in apps that are already installed, so it had to be right the first time.</p>
+<p>The ML-DSA signature covers the feed <strong>without any top level field whose name starts with <code>signature</code></strong>. That one rule means a third signature can be added later, in its own field, and apps on 1.5.7.0 will still accept the feed: they check their two signatures and ignore the third. Ed25519 still goes last, over everything. We tested this too, with a stand in third signature in each possible position, before the rule was fixed in the app. The rule can never change in apps that are already installed, so it had to be right the first time.</p>
 <p>The likely candidate for that third signature is <strong>SLH-DSA</strong>, NIST's hash based post quantum signature (FIPS 205)<sup class="ref"><a href="#source-7" aria-label="Source 7">7</a></sup>. It rests only on hash functions, the same ground our SHA-256 checks already stand on, and not on lattices like ML-DSA. That is exactly the kind of "different mathematical foundations" CIRG suggests combining.<sup class="ref"><a href="#source-1" aria-label="Source 1">1</a></sup> The <code>cryptography</code> library we ship does not include SLH-DSA yet, and we would rather not add an unreviewed library to the update path. So we are watching for the day it lands.</p>
 <p>If that day comes:</p>
 <ol>
@@ -92,7 +92,7 @@ If any check fails, it writes nothing, so it can never produce a feed with one s
 <li><strong>Real hardware:</strong> the release candidate went through a 22 step test sheet on Windows, macOS and Linux (AppImage, .deb and .rpm). That covered installing, updating, the new feed check with real signatures, and the Electron changes in this release. 22 of 22 passed.</li>
 <li><strong>Before the feeds went live:</strong> we ran each release build's own check against the four freshly signed feeds. Each app had to accept its own feed and refuse the other three, and the check in older versions had to accept all four. Only then were the feeds published.</li>
 <li><strong>After the release:</strong> a live check of everything on the site. The feeds on the server had to be byte for byte the ones we checked; all six downloads (the four zips, the .deb and the .rpm) had to match their published SHA-256; and there was a real download through the Linux app while recording which hosts it contacted. Then an external security review of the live release, which found nothing to fix.</li>
-<li><strong>One more thing it caught:</strong> while reviewing the Mac build, we found that the macOS app had been shipping without its third party notices file since 1.5.3.2. It was listed but never packed. That is fixed in 1.5.7.0.</li>
+<li><strong>One more thing it caught:</strong> while reviewing the macOS build, we found that the macOS app had been shipping without its third party notices file since 1.5.3.2. It was listed but never packed. That is fixed in 1.5.7.0.</li>
 </ul>
 
 <h2>What made it fast</h2>
@@ -110,7 +110,7 @@ If any check fails, it writes nothing, so it can never produce a feed with one s
 <li><strong>First installs</strong> don't touch the feed. A new download relies on HTTPS, on Windows and Apple code signing, and on the SHA-256 published in our README on GitHub. That README hash, hosted away from our own site, is the strongest anchor we have, and checking it is worth the minute.</li>
 <li><strong>Third party downloads</strong> the app fetches, like yt-dlp updates from PyPI, ffmpeg and Deno, rely on HTTPS. Post quantum key exchange protects those connections from being read later. It does not protect against a forged certificate, which needs post quantum certificates. That part depends on the wider internet moving, and it is on our list.</li>
 <li><strong>The Windows portable</strong> doesn't check for updates at all. Each new version is downloaded from the site.</li>
-<li><strong>Windows and Mac code signing</strong> follow Microsoft's and Apple's timelines, not ours.</li>
+<li><strong>Windows and macOS code signing</strong> follow Microsoft's and Apple's timelines, not ours.</li>
 </ul>
 
 <!--art:check-it-yourself-->

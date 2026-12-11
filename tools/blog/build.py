@@ -33,8 +33,9 @@ SITE_URL = 'https://egerena.com'
 PREVIEW = '--preview' in sys.argv[1:]
 BLOG_TITLE = 'EGM Downloader Blog'
 BLOG_DESC = 'Behind the scenes of EGM Downloader, the free and open source media downloader for Windows, macOS and Linux.'
-TM = ('Electron is a trademark of the OpenJS Foundation. TAURI is a trademark of The Tauri Programme within the '
-      'Commons Conservancy. <a href="https://tauri.app/" target="_blank" rel="noopener noreferrer">https://tauri.app/</a>')
+TM = {'Electron': 'Electron is a trademark of the OpenJS Foundation.',
+      'Tauri': 'TAURI is a trademark of The Tauri Programme within the Commons Conservancy. '
+               '<a href="https://tauri.app/" target="_blank" rel="noopener noreferrer">https://tauri.app/</a>'}
 
 
 def die(msg):
@@ -260,7 +261,8 @@ written = {'index.html': page('/blog/', BLOG_TITLE, BLOG_DESC, 'website', index_
 # ---------------------------------------------------------------- one page per post
 for p in posts:
     body = re.sub(r'^', '    ', p['body'], flags=re.M).replace('\n    \n', '\n\n')
-    tm = '\n    <p class="tm">%s</p>' % TM if re.search(r'\b(Electron|Tauri)\b', p['title'] + p['body']) else ''
+    names = [k for k in TM if re.search(r'\b%s\b' % k, p['title'] + p['body'])]  # only the marks the post names
+    tm = '\n    <p class="tm">%s</p>' % ' '.join(TM[k] for k in names) if names else ''
     post_body = f'''
 <article class="wrap sec post">
     <a class="back" href="/blog/">All posts</a>

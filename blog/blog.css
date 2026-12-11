@@ -46,3 +46,8 @@
 .post .sources{font-size:16px;line-height:1.55;color:var(--mut);gap:10px}
 .post .sources li{scroll-margin-top:24px;overflow-wrap:anywhere}
 .post .sources li:target{color:var(--fg)}
+/* A video above the posts (VIDEO in tools/blog/build.py): same width and card look as the posts */
+.bvsec{padding-bottom:20px}
+.bvid{max-width:780px;background:var(--surf);border:1.5px solid var(--line);border-radius:28px;padding:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center}
+.bvid video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px}
+@media (max-width:600px){.bvid{grid-template-columns:1fr}}

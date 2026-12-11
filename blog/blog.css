@@ -19,6 +19,9 @@
 .post h2{font-weight:800;font-size:clamp(24px,2.2vw,28px);line-height:1.15;letter-spacing:-.015em;margin-top:18px;text-wrap:balance}
 .post p,.post li{text-wrap:pretty}
 .post ol,.post ul{margin:0;padding-inline-start:1.4em;display:flex;flex-direction:column;gap:12px}
+.post ul{list-style:disc}
+.post ul ul{list-style:circle;margin-top:8px;gap:6px}
+.post li::marker{color:var(--mut)}
 .post a{color:var(--accT);text-underline-offset:4px}
 .post a:focus-visible{outline:3px solid var(--accT);outline-offset:2px;border-radius:4px}
 .post .back{color:var(--mut);font-size:15px;text-decoration:none}

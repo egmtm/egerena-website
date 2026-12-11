@@ -6,7 +6,7 @@
   "time": "20:00",
   "cover": "Two signatures on every update"
 }-->
-<p><strong>Short version:</strong> from version 1.5.7.0, every update feed EGM Downloader reads carries two signatures. One is the Ed25519 signature the app has always checked. The other is new: ML-DSA-87, a post quantum signature standardized by NIST as FIPS 204.<sup class="ref"><a href="#source-6" aria-label="Source 6">6</a></sup> Apps on 1.5.7.0 and later check both, and refuse an update if either one fails. Older versions keep checking the first one and keep updating as before. Nobody had to reinstall anything.</p>
+<p><strong>Short version:</strong> from version 1.5.7.0, every update feed EGM Downloader reads carries two signatures. One is the Ed25519 signature the app has checked since 0.99.12. The other is new: ML-DSA-87, a post quantum signature standardized by NIST as FIPS 204.<sup class="ref"><a href="#source-6" aria-label="Source 6">6</a></sup> Apps on 1.5.7.0 and later check both, and refuse an update if either one fails. Older versions keep checking the first one and keep updating as before. Nobody had to reinstall anything.</p>
 <p>This post is the story of how that happened in about ten days: what pushed us, what we decided, how we built and checked it, and what is still on the list.</p>
 
 <!--art:feed-two-signatures-->
@@ -48,7 +48,7 @@ If a new app accepted a feed with Ed25519 alone, anyone able to forge Ed25519 co
 <p><strong>3. ML-DSA-87, the highest level.</strong><br>
 ML-DSA comes in three sizes. We took the largest, ML-DSA-87, as the CIRG statement advises. The cost is size: the signature is 4,627 bytes, and our feeds grew to about 13 to 16 KB. An app reads them once in a while, so that hardly matters.</p>
 <p><strong>4. Each signature names its platform.</strong><br>
-ML-DSA lets a signature carry a context. Each feed is signed with its own: <code>egm-feed:windows</code>, <code>egm-feed:portable</code>, <code>egm-feed:mac</code> and <code>egm-feed:linux</code>. A Windows app now refuses the Mac feed, even though both are signed with the same key. Before, all four feeds were interchangeable as far as the signature went.</p>
+ML-DSA lets a signature carry a context. Each feed is signed with its own: <code>egm-feed:windows</code>, <code>egm-feed:portable</code>, <code>egm-feed:mac</code> and <code>egm-feed:linux</code>. The portable's feed is signed too, even though the portable app itself doesn't read it. A Windows app now refuses the Mac feed, even though both are signed with the same key. Before, all four feeds were interchangeable as far as the signature went.</p>
 <p><strong>5. While we were in there.</strong></p>
 <ul>
 <li><strong>Update links stay on egerena.com.</strong> On every platform, the link the update window opens must start with <code>https://egerena.com/</code>; anything else falls back to the download page.</li>
@@ -91,7 +91,7 @@ If any check fails, it writes nothing, so it can never produce a feed with one s
 <li><strong>Independent reviews:</strong> two full code reviews and an external security review before release day, plus a final review before the release candidate. Each finding was either fixed with a test, or written down with the reason we accepted it.</li>
 <li><strong>Real hardware:</strong> the release candidate went through a 22 step test sheet on Windows, macOS and Linux (AppImage, .deb and .rpm). That covered installing, updating, the new feed check with real signatures, and the Electron changes in this release. 22 of 22 passed.</li>
 <li><strong>Before the feeds went live:</strong> we ran each release build's own check against the four freshly signed feeds. Each app had to accept its own feed and refuse the other three, and the check in older versions had to accept all four. Only then were the feeds published.</li>
-<li><strong>After the release:</strong> a live check of everything on the site. The feeds on the server had to be byte for byte the ones we checked; all six downloads had to match their published SHA-256; and there was a real download through the Linux app while recording which hosts it contacted. Then an external security review of the live release, which found nothing to fix.</li>
+<li><strong>After the release:</strong> a live check of everything on the site. The feeds on the server had to be byte for byte the ones we checked; all six downloads (the four zips, the .deb and the .rpm) had to match their published SHA-256; and there was a real download through the Linux app while recording which hosts it contacted. Then an external security review of the live release, which found nothing to fix.</li>
 <li><strong>One more thing it caught:</strong> while reviewing the Mac build, we found that the macOS app had been shipping without its third party notices file since 1.5.3.2. It was listed but never packed. That is fixed in 1.5.7.0.</li>
 </ul>
 

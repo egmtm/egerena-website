@@ -6,12 +6,19 @@
     <atom:link href="https://egerena.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Behind the scenes of EGM Downloader, the free and open source media downloader for Windows, macOS and Linux.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 20:00:00 -0500</lastBuildDate>
+    <item>
+      <title>Two signatures on every update: how 1.5.7.0 came together</title>
+      <link>https://egerena.com/blog/two-signatures-on-every-update.html</link>
+      <guid isPermaLink="true">https://egerena.com/blog/two-signatures-on-every-update.html</guid>
+      <pubDate>Thu, 10 Dec 2026 20:00:00 -0500</pubDate>
+      <description>From version 1.5.7.0, every update feed EGM Downloader reads carries two signatures: Ed25519 and the post quantum ML-DSA-87. Here is how that came together in about ten days.</description>
+    </item>
     <item>
       <title>We tried Tauri. We're staying on Electron.</title>
       <link>https://egerena.com/blog/we-tried-tauri.html</link>
       <guid isPermaLink="true">https://egerena.com/blog/we-tried-tauri.html</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <pubDate>Thu, 10 Dec 2026 07:00:00 -0500</pubDate>
       <description>We tested EGM Downloader on Tauri 2 to see if it could replace Electron. It ran, and the downloads got smaller, but the trade was not worth it. Here is what we found.</description>
     </item>
   </channel>

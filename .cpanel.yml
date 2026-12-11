@@ -195,9 +195,11 @@ deployment:
     # tools/blog/ INTENTIONALLY EXCLUDED (repo only, the generator for these pages)
     - /bin/cp blog/index.html ${DEPLOYPATH}blog/
     - /bin/cp blog/we-tried-tauri.html ${DEPLOYPATH}blog/
+    - /bin/cp blog/two-signatures-on-every-update.html ${DEPLOYPATH}blog/
     - /bin/cp blog/blog.css ${DEPLOYPATH}blog/
     - /bin/cp blog/feed.xml ${DEPLOYPATH}blog/
     - /bin/cp blog/covers/we-tried-tauri.jpg ${DEPLOYPATH}blog/covers/
+    - /bin/cp blog/covers/two-signatures-on-every-update.jpg ${DEPLOYPATH}blog/covers/
 
     # ── /.well-known/ — security.txt (RFC 8615) ─────────────────
     - /bin/mkdir -p ${DEPLOYPATH}.well-known/

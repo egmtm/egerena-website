@@ -235,6 +235,37 @@ def when(p):
     return '<time datetime="%s">%s</time>' % (p['date'], p['when'])
 
 
+# ---------------------------------------------------------------- a video on top of the list page
+# Shown above the posts while it is set; set VIDEO = None to remove it. The files live in /apps/media/ with the
+# Videos page's (uploaded there, not in this repo). Nothing loads until the reader presses play (preload none).
+VIDEO = {
+    'title': 'The blog',
+    'date': '2026-12-11',
+    'length': '0:38',
+    'stem': '/apps/media/egm_downloader_blog_16x9_music',
+    'description': 'A look behind the scenes of the blog: two signatures on every update, a nod to Tauri, '
+                   'and more posts on the way.',
+}
+
+
+def video_block(v):
+    if not v:
+        return ''
+    d = date.fromisoformat(v['date'])
+    return f'''
+<section class="wrap bvsec" aria-labelledby="bvideo-t">
+    <article class="bvid">
+        <video controls preload="none" playsinline poster="{v['stem']}.jpg" aria-labelledby="bvideo-t"><source src="{v['stem']}.mp4" type="video/mp4"></video>
+        <div class="btext">
+            <p class="bline mono"><time datetime="{v['date']}">{d.strftime('%b')} {d.day}, {d.year}</time> &middot; {esc(v['length'])}</p>
+            <h2 id="bvideo-t">{esc(v['title'])}</h2>
+            <p class="bdesc">{esc(v['description'])}</p>
+        </div>
+    </article>
+</section>
+'''
+
+
 # ---------------------------------------------------------------- the list page
 # Each card has a cover drawn from the site's own logo and colors (no image file); it repeats the card's link,
 # so it is left out of the tab order and hidden from screen readers
@@ -252,7 +283,7 @@ index_body = f'''
     <p class="lead">Behind the scenes of EGM Downloader: what we try, what we measure, and why we decide what we decide.</p>
     <p class="bline"><a href="/blog/feed.xml">RSS feed</a></p>
 </section>
-
+{video_block(VIDEO)}
 <section class="wrap sec" aria-label="Posts">
     <div class="blist">
 {cards}

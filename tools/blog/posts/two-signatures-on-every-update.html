@@ -37,7 +37,7 @@
 <li><strong>HTTPS:</strong> handled by Cloudflare, by Chromium inside Electron, and by the app's own Python. The app's Python and its Chromium already offer post quantum key exchange (X25519MLKEM768) when they connect. We measured that on Linux; Windows and macOS carry the same OpenSSL version.</li>
 <li><strong>The app itself</strong> has no accounts and sends no user data, so there is very little for anyone to collect now and decrypt later.</li>
 </ul>
-<p>The most useful finding was that the library our app already ships, Python's <code>cryptography</code>, includes ML-DSA in every build we released, on Windows, macOS and Linux. So the new signature needed no new library in the update path.</p>
+<p>The most useful finding was that the library our app already ships, Python's <code>cryptography</code>, includes ML-DSA in the builds we ship today, on Windows, macOS and Linux. So the new signature needed no new library in the update path.</p>
 
 <h2>What we decided, and why</h2>
 <p><strong>1. Add a second signature, don't swap the first.</strong><br>

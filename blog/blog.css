@@ -40,3 +40,9 @@
 .bart .bk,.bart .bh{fill:none;stroke:var(--accT);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .bart .bh{stroke-width:7}
 .bart .bl{fill:none;stroke:var(--mut);stroke-width:2.5;stroke-linecap:round;opacity:.6}
+.post sup.ref{font-size:.68em;line-height:0;vertical-align:super;margin-inline-start:2px}
+.post sup.ref a{text-decoration:none;font-weight:700;padding:0 2px}
+.post sup.ref a:hover{text-decoration:underline}
+.post .sources{font-size:16px;line-height:1.55;color:var(--mut);gap:10px}
+.post .sources li{scroll-margin-top:24px;overflow-wrap:anywhere}
+.post .sources li:target{color:var(--fg)}

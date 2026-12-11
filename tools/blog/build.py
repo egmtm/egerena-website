@@ -118,7 +118,10 @@ for f in sorted((HERE / 'posts').glob('*.html')):
     if re.search(r'<script|<iframe|<img|<video|<audio|<embed|<object|<form|style=|on\w+=', meta['body'], re.I):
         die('%s: a post holds text, links and tables only (no scripts, frames, media, forms or inline styles)' % f.name)
     for u in re.findall(r'href="([^"]+)"', meta['body']):
-        if not u.startswith(('https://', '/')):
+        if u.startswith('#'):  # a link to a place in the same post, such as a numbered source
+            if not re.fullmatch(r'#[a-z0-9]+(-[a-z0-9]+)*', u) or ('id="%s"' % u[1:]) not in meta['body']:
+                die('%s: %s points to no id in this post' % (f.name, u))
+        elif not u.startswith(('https://', '/')):
             die('%s: links must be https:// or start with /: %s' % (f.name, u))
     meta['body'] = re.sub(r'^<!--art:([a-z0-9-]+)-->$', lambda a: art(a.group(1), f.name), meta['body'], flags=re.M)
     if '<!--art' in meta['body']:

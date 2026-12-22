@@ -124,7 +124,7 @@
     "Paste a link, pick a quality, done.": "リンクを貼り付けて、画質を選ぶだけ。",
     "Paste your links, turn on Quit when done, and go to sleep. It records live streams, downloads the rest, cuts sponsor reads from YouTube videos, saves everything, then closes itself.": "リンクを貼り付けて、「完了時に終了」をオンにしたら、あとは眠るだけ。ライブ配信を録画し、残りをダウンロードし、YouTube動画のスポンサー紹介をカットして、すべて保存したら、自動で終了します。",
     "Pause animation": "アニメーションを一時停止",
-    "Pick MP4, MP4 H.264 for maximum compatibility, or MKV. Audio as MP3, M4A, OPUS or FLAC.": "MP4、最大限の互換性を求めるならMP4 H.264、またはMKVから選べます。音声はMP3、M4A、OPUS、FLAC。",
+    "Pick MP4, MP4 H.264 for maximum compatibility, MP4 H.265, or MKV. Audio as MP3, M4A, OPUS or FLAC.": "MP4、MP4 H.264（最大限の互換性）、MP4 H.265、MKVから選べます。音声はMP3、M4A、OPUS、FLAC。",
     "Playlist": "プレイリスト",
     "Playlist default ▾": "プレイリストのデフォルト ▾",
     "Preview every EGM Downloader theme on the app's real layout.": "EGM Downloaderのすべてのテーマを、アプリの実際のレイアウトでプレビューできます。",

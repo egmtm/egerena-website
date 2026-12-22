@@ -54,24 +54,43 @@ function fail(int $code, string $msg): void {
 }
 
 function readScores(string $file): array {
-  if (!file_exists($file)) return [];
-  $raw = @file_get_contents($file);
-  if ($raw === false || $raw === '') return [];
-  $data = json_decode($raw, true);
+  $fp = @fopen($file, 'r');
+  if (!$fp) return [];
+  // Shared lock: never read while a save is halfway through
+  $raw = flock($fp, LOCK_SH) ? stream_get_contents($fp) : '';
+  fclose($fp);
+  $data = json_decode((string)$raw, true);
   return is_array($data) ? $data : [];
 }
 
-function writeScores(string $file, array $scores): bool {
+/**
+ * Read, change and save a JSON file under one lock, so two requests at the
+ * same moment cannot overwrite each other.
+ * $change gets the current data and returns the new data, or null to save nothing.
+ * Returns false if the file cannot be read or saved. Data that does not parse is
+ * never overwritten, unless $resetIfBroken is true.
+ */
+function updateJson(string $file, callable $change, bool $resetIfBroken = false): bool {
   $fp = @fopen($file, 'c+');
   if (!$fp) return false;
   if (!flock($fp, LOCK_EX)) { fclose($fp); return false; }
-  ftruncate($fp, 0);
-  rewind($fp);
-  fwrite($fp, json_encode($scores, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-  fflush($fp);
-  flock($fp, LOCK_UN);
-  fclose($fp);
-  return true;
+  $raw  = (string)stream_get_contents($fp);
+  $data = trim($raw) === '' ? [] : json_decode($raw, true);
+  if (!is_array($data) && $resetIfBroken) $data = [];
+  $ok = is_array($data);
+  if ($ok) {
+    $new = $change($data);
+    if ($new !== null) {
+      $json = json_encode($new, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+      $ok = $json !== false
+        && rewind($fp)
+        && fwrite($fp, $json) === strlen($json)
+        && ftruncate($fp, strlen($json))
+        && fflush($fp);
+    }
+  }
+  fclose($fp); // also releases the lock
+  return $ok;
 }
 
 function clientIp(): string {
@@ -80,29 +99,21 @@ function clientIp(): string {
 }
 
 function checkAndRecordRateLimit(string $file, string $ip): bool {
-  $now = time();
-  $data = file_exists($file) ? json_decode(@file_get_contents($file) ?: '[]', true) : [];
-  if (!is_array($data)) $data = [];
-  // Clean stale entries
-  foreach ($data as $key => $ts) {
-    if (!is_int($ts) || ($now - $ts) > RATELIMIT_TTL) unset($data[$key]);
-  }
-  if (isset($data[$ip]) && ($now - (int)$data[$ip]) < RATELIMIT_WINDOW) {
-    return false;
-  }
-  $data[$ip] = $now;
-  $fp = @fopen($file, 'c+');
-  if ($fp) {
-    if (flock($fp, LOCK_EX)) {
-      ftruncate($fp, 0);
-      rewind($fp);
-      fwrite($fp, json_encode($data));
-      fflush($fp);
-      flock($fp, LOCK_UN);
+  $allowed = true;
+  updateJson($file, function (array $data) use ($ip, &$allowed): ?array {
+    $now = time();
+    // Clean stale entries
+    foreach ($data as $key => $ts) {
+      if (!is_int($ts) || ($now - $ts) > RATELIMIT_TTL) unset($data[$key]);
     }
-    fclose($fp);
-  }
-  return true;
+    if (isset($data[$ip]) && ($now - $data[$ip]) < RATELIMIT_WINDOW) {
+      $allowed = false;
+      return null;
+    }
+    $data[$ip] = $now;
+    return $data;
+  }, true);
+  return $allowed;
 }
 
 function sortAndTrim(array $scores): array {
@@ -166,15 +177,17 @@ if ($ip !== '' && !checkAndRecordRateLimit($RATELIMIT_FILE, $ip)) {
 }
 
 // Insert
-$scores = readScores($DATA_FILE);
-$scores[] = [
-  'initials' => $initials,
-  'score'    => $score,
-  'date'     => date('Y-m-d'),
-];
-$scores = sortAndTrim($scores);
+$scores = [];
+$saved = updateJson($DATA_FILE, function (array $current) use ($initials, $score, &$scores): array {
+  $current[] = [
+    'initials' => $initials,
+    'score'    => $score,
+    'date'     => date('Y-m-d'),
+  ];
+  return $scores = sortAndTrim($current);
+});
 
-if (!writeScores($DATA_FILE, $scores)) {
+if (!$saved) {
   fail(500, 'cannot save score');
 }
 

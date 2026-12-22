@@ -45,7 +45,7 @@
     --accent: #5fcfff;
     --accent-2: #3a8aab;
     --text: #9fdfff;
-    --text-dim: #3a8aab;
+    --text-dim: #4596b8;
     --card-bg: #0a1320;
     --card-bd: #1a3a5a;
     --active-bg: #0a1f30;
@@ -60,7 +60,7 @@
     --accent: #e8e8e8;
     --accent-2: #888888;
     --text: #c8c8c8;
-    --text-dim: #6a6a6a;
+    --text-dim: #8c8c8c;
     --card-bg: #101010;
     --card-bd: #3a3a3a;
     --active-bg: #1a1a1a;
@@ -357,7 +357,7 @@ a { color: inherit; }
 .folder-card.wip:hover { border-color: var(--wip-color); }
 
 .folder-card.wip h3 { color: var(--wip-color); }
-.folder-card.wip .folder-description { color: var(--wip-color); opacity: 0.5; }
+.folder-card.wip .folder-description { color: var(--wip-color); opacity: 0.9; }
 .folder-card.wip .wip-icon { color: var(--wip-color); opacity: 0.6; }
 
 .badge-wip {
@@ -374,7 +374,7 @@ a { color: inherit; }
 }
 
 .folder-card.locked h3 { color: var(--locked-color); }
-.folder-card.locked .folder-description { color: var(--locked-color); opacity: 0.5; }
+.folder-card.locked .folder-description { color: var(--locked-color); opacity: 0.85; }
 .folder-card.locked .locked-icon { color: var(--locked-color); }
 
 .badge-locked {

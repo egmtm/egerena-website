@@ -20,14 +20,14 @@
     <link rel="apple-touch-icon" href="/apps/egm-icon-180.png">
     <title translate="no">EGM Downloader for Linux</title>
     <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="egml.css?v=6">
+    <link rel="stylesheet" href="egml.css?v=7">
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
     <!-- Matrix Rain Effect -->
     <canvas id="matrixRain"></canvas>
     <script src="matrix.js?v=2"></script>
-    <script src="egml-color.js?v=1"></script>
+    <script src="egml-color.js?v=2"></script>
     <button id="matrixToggle" class="matrix-toggle" type="button" aria-label="Pause animation" aria-pressed="false">PAUSE</button>
     
     <!-- Navigation -->
@@ -88,7 +88,7 @@
                     </div>
                     <div class="feature-item" data-desc="500+ hand-crafted themes across dark, light, retro, cultural, and seasonal categories. Mark favorites and launch with a random one each session.">
                         <h3 aria-level="2">[&#x2713;] 500+ Custom Themes</h3>
-                        <small style="font-size:10px;opacity:0.6;">470 permanent &middot; 30 seasonal</small>
+                        <small style="font-size:10px;opacity:0.85;">470 permanent &middot; 30 seasonal</small>
                     </div>
                     <div class="feature-item" data-desc="The app speaks English, Arabic, German, Spanish, French, Italian, Japanese, Dutch, Portuguese, and Russian — auto-detected from your system, changeable anytime from the footer.">
                         <h3 aria-level="2">[&#x2713;] 10 Languages</h3>
@@ -232,7 +232,7 @@
                 <div class="heads-up-body">
                     <p>From <span translate="no">v1.5.7.0</span>, the file the app reads to find updates carries two signatures: the one the app has checked until now (<span translate="no">Ed25519</span>) and a new post quantum one (<span translate="no">ML-DSA-87</span>, a NIST standard, <span translate="no">FIPS 204</span>). The app checks both before it trusts an update. Older versions keep checking the first one, so they still update as usual.</p>
                     <p>Why now: recent research has the industry moving to post quantum signatures. It is not an immediate threat. We are moving early so our updates stay trustworthy.</p>
-                    <p><strong>What you do:</strong> install <span translate="no">v1.5.8.2</span> as usual, from the link the app shows or from this page. From this version, the update link only opens pages on <span translate="no">egerena.com</span>; any other link opens the download page instead.</p>
+                    <p><strong>What you do:</strong> install <span translate="no">v1.5.8.2</span> as usual, from the link the app shows or from this page. Since <span translate="no">v1.5.7.0</span>, the update link only opens pages on <span translate="no">egerena.com</span>; any other link opens the download page instead.</p>
                     <p>If an update ever fails to verify, download the app again from this page and check its SHA256 against the one shown here.</p>
                 </div>
             </details>
@@ -649,7 +649,7 @@
                     <li><span translate="no">Electron</span> 46</li>
                     <li>More to be announced</li>
                 </ul>
-                <p style="font-size:12px;font-style:italic;opacity:.75;margin:12px 0 0;">Plans can change. This list is updated as things are locked in.</p>
+                <p style="font-size:12px;font-style:italic;opacity:.9;margin:12px 0 0;">Plans can change. This list is updated as things are locked in.</p>
             </div>
         </section>
 
@@ -820,7 +820,7 @@
 
     <footer>
         © 2003-2026 <a href="https://egerena.com">egerena.com</a> &nbsp;·&nbsp; <a href="https://egerena.com/apps/egm-downloader.html">Back to Main Page</a> &nbsp;·&nbsp; <a href="https://egerena.com/apps/egm-videos.html">Videos</a> &nbsp;·&nbsp; <a href="https://egerena.com/themes/">Themes</a> &nbsp;·&nbsp; <a href="https://github.com/egmtm/EGM-Downloader" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;·&nbsp; <a href="https://x.com/EGMDownloader" target="_blank" rel="noopener noreferrer"><span translate="no">@EGMDownloader</span> on X</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/egmdownloader" target="_blank" rel="noopener noreferrer"><span translate="no">@EGMDownloader</span> on Instagram</a>
-            <p style="font-size:10px;opacity:0.45;margin-top:8px;">No tracking or analytics cookies. Cloudflare may set a security cookie (__cf_bm) for bot protection.</p>
+            <p style="font-size:10px;margin-top:8px;">No tracking or analytics cookies. Cloudflare may set a security cookie (__cf_bm) for bot protection.</p>
     </footer>
 <script>
 (function(){

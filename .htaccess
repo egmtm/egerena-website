@@ -34,6 +34,9 @@ ErrorDocument 500 /500.html
     # Allow .well-known (RFC 8615 — security.txt, ACME, etc.)
     RewriteRule ^\.well-known/ - [L]
 
+    # Browsers and feed readers ask for /favicon.ico by name: answer with the site icon
+    RewriteRule ^favicon\.ico$ /icon-192.png [L]
+
     # Allow known security scanners through
     RewriteCond %{HTTP_USER_AGENT} (Sucuri|SiteCheck|SiteChecker|UpGuard) [NC]
     RewriteRule .* - [L]

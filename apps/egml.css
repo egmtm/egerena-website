@@ -11,8 +11,8 @@
 :root[data-color="green"]  { --terminal-color: #00ff41; --terminal-dim: #00aa2b; --terminal-hover: var(--terminal-hover); }
 :root[data-color="amber"]  { --terminal-color: #ffb000; --terminal-dim: #cc8800; --terminal-hover: rgba(255, 176, 0, 0.05); }
 :root[data-color="cyan"]   { --terminal-color: #00d9ff; --terminal-dim: #0099bb; --terminal-hover: rgba(0, 217, 255, 0.05); }
-:root[data-color="purple"] { --terminal-color: #c084fc; --terminal-dim: #9055cc; --terminal-hover: rgba(192, 132, 252, 0.05); }
-:root[data-color="red"]    { --terminal-color: #ff4444; --terminal-dim: #cc2222; --terminal-hover: rgba(255, 68, 68, 0.05); }
+:root[data-color="purple"] { --terminal-color: #c084fc; --terminal-dim: #a06ae0; --terminal-hover: rgba(192, 132, 252, 0.05); }
+:root[data-color="red"]    { --terminal-color: #ff4444; --terminal-dim: #e83838; --terminal-hover: rgba(255, 68, 68, 0.05); }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -630,7 +630,7 @@ ul li::marker {
     word-break: break-all;
     overflow-wrap: break-word;
     max-width: 100%;
-    opacity: 0.7;
+    opacity: 1 !important; /* the size lines carry an inline opacity */
 }
 
 /* Logo hover glow */
@@ -739,7 +739,6 @@ ul li::marker {
     letter-spacing: 0.16em;
     color: var(--terminal-dim);
     font-family: 'Share Tech Mono', monospace;
-    opacity: 0.55;
     margin-bottom: 0.75rem;
 }
 
@@ -789,10 +788,8 @@ ul li::marker {
     padding-top: 0.75rem;
     border-top: 1px solid var(--terminal-dim);
     font-size: 0.72rem;
-    opacity: 0.6;
 }
 
-.legal-notice-terminal .agpl-ref { opacity: 0.7; }
 
 
 /* Mobile — legal notice */
@@ -807,7 +804,6 @@ ul li::marker {
     color: var(--terminal-dim);
     letter-spacing: 0.1em;
     font-family: 'Share Tech Mono', monospace;
-    opacity: 0.55;
     margin: 1.5rem 0 0.5rem;
 }
 
@@ -847,3 +843,6 @@ ul li::marker {
 .release-video {
     margin-top: 1.25rem;
 }
+
+/* The repository link in the build steps: terminal colour, not the browser blue */
+.git-clone a { color: inherit; }

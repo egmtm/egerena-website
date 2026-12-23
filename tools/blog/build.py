@@ -238,14 +238,7 @@ def when(p):
 # ---------------------------------------------------------------- a video on top of the list page
 # Shown above the posts while it is set; set VIDEO = None to remove it. The files live in /apps/media/ with the
 # Videos page's (uploaded there, not in this repo). Nothing loads until the reader presses play (preload none).
-VIDEO = {
-    'title': 'The blog',
-    'date': '2026-12-11',
-    'length': '0:38',
-    'stem': '/apps/media/egm_downloader_blog_16x9_music',
-    'description': 'A look behind the scenes of the blog: two signatures on every update, a nod to Tauri, '
-                   'and more posts on the way.',
-}
+VIDEO = None
 
 
 def video_block(v):

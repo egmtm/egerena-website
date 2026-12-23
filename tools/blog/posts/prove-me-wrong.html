@@ -1,0 +1,52 @@
+<!--{
+  "slug": "prove-me-wrong",
+  "title": "\"Prove me wrong\": we put our privacy promise to the test",
+  "description": "We asked an AI reviewer to prove our privacy promise wrong. It found no tracking, but it did find things we had to fix. Here is what, and what we did.",
+  "date": "2026-12-23",
+  "time": "10:39",
+  "cover": "Prove me wrong"
+}-->
+<p>EGM Downloader doesn't track you. No account, no analytics, no usage tracking. It has been that way since day one.</p>
+<p>But that is an easy sentence to write, and of course we believe it. We built the app. So in November I asked a reviewer to prove me wrong.</p>
+<p>It was an AI reviewer with no part in building the app and no access to our internal notes. It worked from the public code, ran the pieces and watched what they sent.</p>
+
+<!--art:look-closely-->
+<h2>The verdict</h2>
+<p>It couldn't prove me wrong on tracking. It found no analytics, no telemetry, no crash reports, no install ID and no usage counter. The app wasn't reporting you, your downloads or your history to us or to anyone else.</p>
+<p>I could have stopped reading there and posted the good news. But the report kept going.</p>
+
+<h2>What it did find</h2>
+<ul>
+<li><strong>The app was introducing itself.</strong> When it showed a video's preview picture, it told the site's image server the name and version of the app asking for it.</li>
+<li><strong>On Linux, it downloaded a spellcheck dictionary from Google at startup.</strong> The app doesn't even use spellcheck. It comes switched on in Electron, the framework we build on.</li>
+<li><strong>A tool the app uses could check for its own updates.</strong> That's Deno, which helps with YouTube downloads. It could ask its own server about once a day, and we hadn't told anyone.</li>
+<li><strong>Clear History didn't clear everything.</strong> A debug log on your own computer kept the names of the sites you had used, with the time.</li>
+</ul>
+<p>While fixing those, we found one of our own: on Linux, the update check told our server which version you were running. That check is off by default, but still.</p>
+<p>Was any of it tracking? No. Nobody was building a profile of you, and none of it carried a name or an ID. But someone was being told something they didn't need to know, and you didn't know about it. For an app that says privacy first, that's not good enough.</p>
+
+<!--art:name-tag-->
+<h2>What we did about it</h2>
+<p>We fixed all of it. Then I ran a test build on a real Windows computer and recorded its network traffic for 17 minutes: first start, a download, and then just sitting there. Nothing from the app went to us or to Google's dictionary server.</p>
+<p>The recording still caught two more things. The app was looking up the addresses of links on the screen before anyone clicked them, and on its very first start it checked for plugin updates nobody had asked for. We fixed those too. Before the release I recorded it all again with a newer build, and this time neither one showed up.</p>
+<p>The dictionary was the stubborn one. Our first fix was to turn spellcheck off, and the reviewer marked it as solved. It wasn't. Its test ran on a profile that already had the dictionary, so there was nothing left to download. We caught it on a real Linux build, fixed it properly, and the reviewer corrected its own report.</p>
+<p>It took six rounds. The fixes shipped in version 1.5.3.2, on November 13.</p>
+
+<h2>Then it came back</h2>
+<p>On November 29, the same reviewer found the dictionary download again, on Linux only.</p>
+
+<!--art:back-again-->
+<p>This one was on us. In that same privacy release we had changed how the app fetches the pictures for your download history, so it would send less. That new part came with its own spellchecker, and nobody had turned it off. After your first finished download, the app fetched the dictionary once.</p>
+<p>It was there from 1.5.3.2 to 1.5.5.0. Our checks missed it because they started the app and looked at what it sent, but on Linux they never finished a download.</p>
+<p>We wrote it down as a known issue in our security notes before the fix was out, and fixed it in 1.5.6.0, on December 2.</p>
+
+<h2>What changed for good</h2>
+<p>Since 1.5.6.0, every release gets one more check. We take the finished Linux app, start it like a brand new user, complete a real download and record everything its window contacts. If anything shows up besides the download page and its picture, we stop and find out why.</p>
+
+<!--art:one-line-out-->
+<p>It has limits. It covers the app's window on Linux, not the download engine behind it, and the Windows recordings were made for that one privacy release, not for every release since.</p>
+<p>So far, that check has come out clean in every release. And I'm not done asking. Before 1.6 ships there will be another privacy review, with the same request: prove me wrong.</p>
+
+<h2>Don't take our word for it</h2>
+<p>The code is open, and <a href="https://github.com/egmtm/EGM-Downloader/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a> lists what the app connects to and when. If you find something we missed, tell us. We'd rather hear it than not know.</p>
+<p>We still don't track you. Now we've had someone try to prove otherwise.</p>

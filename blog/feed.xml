@@ -6,7 +6,14 @@
     <atom:link href="https://egerena.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Behind the scenes of EGM Downloader, the free and open source media downloader for Windows, macOS and Linux.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 20:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:39:00 -0500</lastBuildDate>
+    <item>
+      <title>&quot;Prove me wrong&quot;: we put our privacy promise to the test</title>
+      <link>https://egerena.com/blog/prove-me-wrong.html</link>
+      <guid isPermaLink="true">https://egerena.com/blog/prove-me-wrong.html</guid>
+      <pubDate>Wed, 23 Dec 2026 10:39:00 -0500</pubDate>
+      <description>We asked an AI reviewer to prove our privacy promise wrong. It found no tracking, but it did find things we had to fix. Here is what, and what we did.</description>
+    </item>
     <item>
       <title>Two signatures on every update: how 1.5.7.0 came together</title>
       <link>https://egerena.com/blog/two-signatures-on-every-update.html</link>

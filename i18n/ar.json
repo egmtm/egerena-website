@@ -268,6 +268,7 @@
     "And only when you open it from its button. It doesn't read what's on the page, your other tabs or your history.": "وفقط عندما تفتحها من زرها. الإضافة لا تقرأ محتوى الصفحة ولا علامات التبويب الأخرى ولا سجل التصفح.",
     "The address goes to the app on your computer": "يذهب العنوان إلى التطبيق على جهازك",
     "Only when you click Send to app or Send and Fetch Info. Your browser hands it over, and the extension doesn't keep it.": "فقط عندما تنقر على «⁦Send to app⁩» أو «⁦Send and Fetch Info⁩». يسلّمه المتصفح، ولا تحتفظ به الإضافة.",
+    "When you install the extension, Firefox calls this \"browsing activity\": the address of the page you send, not your history.": "عند تثبيت الإضافة، يُطلق Firefox على ذلك اسم «نشاط التصفح»: عنوان الصفحة التي ترسلها، وليس سجل التصفح.",
     "The code stays in that browser": "يبقى الرمز في ذلك المتصفح",
     "It isn't synced and it's never in the link. It only signs the link. You can remove it in the extension's settings.": "لا تتم مزامنته ولا يظهر في الرابط أبداً. يُستخدم لتوقيع الرابط فقط. يمكنك إزالته من إعدادات الإضافة.",
     "Other websites can't put links in your app": "لا يمكن للمواقع الأخرى وضع روابط في تطبيقك",

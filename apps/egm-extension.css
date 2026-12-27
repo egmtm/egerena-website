@@ -1,0 +1,47 @@
+/* EGM Downloader browser extension page. Builds on the landing page styles (egm-downloader.css) and its theme variables. */
+.xname{display:flex;align-items:center;gap:16px}
+.xhero h1{font-size:clamp(42px,5vw,72px)}
+.btn[aria-disabled="true"]{background:transparent;color:var(--mut);border:2px dashed var(--line);box-shadow:none;cursor:default}
+.btn[aria-disabled="true"]:hover{transform:none}
+.xnotes{display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.5;color:var(--mut)}
+.xnotes b,.xdev .xsmall b{color:var(--fg)}
+.xpic{display:flex;justify-content:center}
+main .tile{min-height:0}
+.tile ol{margin:0;padding-inline-start:1.4em;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.5}
+.tile ol::marker,.tile li::marker{color:var(--accT);font-weight:700}
+.tile .xsmall,.xsmall{font-size:15px;line-height:1.5;color:var(--mut)}
+.xaside{font-size:17px;line-height:1.5;color:var(--mut);max-width:44em;text-wrap:pretty}
+.xlist{display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.5}
+.xlist li{display:flex;gap:12px;align-items:baseline}
+.xlist li::before{content:"";width:9px;height:9px;border-radius:999px;background:var(--acc);flex-shrink:0;transform:translateY(-1px)}
+.xpriv{margin:0;border-top:1.5px solid var(--line)}
+.xpriv>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 32px;padding:20px 0;border-bottom:1.5px solid var(--line)}
+.xpriv dt{font-weight:700;font-size:19px;line-height:1.35}
+.xpriv dd{margin:0;font-size:17px;line-height:1.5;color:var(--mut)}
+@media (max-width:700px){.xpriv>div{grid-template-columns:minmax(0,1fr)}.xhero .cta .btn{flex:1 1 100%}}
+.xdev{display:flex;flex-direction:column;gap:18px}
+.xsha{overflow-wrap:anywhere}
+.xtm{font-size:13px;color:var(--mut);padding-bottom:28px}
+main [hidden]{display:none}
+a.foot-brand{text-decoration:none}
+/* The popup, with the extension's own colors (its style.css), light or dark as the page is */
+.xpic{align-self:start;padding-top:12px}
+.pop-m{--b:#0b1120;--s:#111c2e;--s2:#182338;--l:#243454;--k:#5f789f;--p:#3b82f6;--op:#0a0a0a;--t:#e2e8f6;--t2:#8faecf;width:min(23.1em,100%);font:16.5px/1.4 system-ui,sans-serif;color:var(--t);background:var(--b);border:1.5px solid var(--l);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.5),12px 12px 0 0 var(--acc2)}
+html[data-mode="light"] .pop-m{--b:#f6f8fc;--s:#fff;--s2:#fff;--l:#d3dbe8;--k:#7d8da6;--p:#2563eb;--op:#fff;--t:#142036;--t2:#50617c}
+html[dir="rtl"] .pop-m{box-shadow:0 40px 90px -30px rgba(0,0,0,.5),-12px 12px 0 0 var(--acc2)}
+.pop-m svg{width:1.23em;height:1.23em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm-h{display:flex;align-items:center;gap:.7em;padding:.8em .95em;background:var(--s);border-bottom:1px solid var(--l)}
+.pm-h img{border-radius:9px}.pm-h b{flex:1;font-size:1.06em;font-weight:650}
+.pm-g{display:grid;place-items:center;width:2.3em;height:2.3em;color:var(--t2);background:var(--s2);border:1px solid var(--k);border-radius:9px}
+.pm-b{padding:.95em;display:flex;flex-direction:column}
+.pm-a{margin-bottom:.7em;padding:.45em .7em;font:.88em/1.4 ui-monospace,monospace;color:var(--t2);background:var(--s);border:1px solid var(--l);border-radius:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-x{display:flex;align-items:center;gap:.7em;padding:.72em .9em;font-weight:600;background:var(--s2);border:1px solid var(--k);border-radius:10px}
+.pm-x+.pm-x{margin-top:.55em}.pm-x.pri{color:var(--op);background:var(--p);border-color:var(--p)}
+.pop-m details{padding:.7em .95em;font-size:.92em;color:var(--t2);background:var(--s);border-top:1px solid var(--l)}
+.pop-m summary{color:var(--t);cursor:pointer}
+.pop-m ul{list-style:disc;margin:.5em 0 0;padding-inline-start:1.4em}.pop-m li+li{margin-top:.3em}
+.xhelp{font-size:18px}.xhelp summary{font-weight:700;cursor:pointer;width:fit-content}.xhelp .xlist{margin-top:14px}
+:is(.pop-m,.xhelp) summary:focus-visible{outline:3px solid var(--accT);outline-offset:3px;border-radius:4px}
+/* Russian: the Privacy heading is one very long word */
+html[lang="ru"] #privacy .sec-head{max-width:none}
+@media (max-width:480px){html[lang="ru"] #privacy h2{font-size:8.2vw}}

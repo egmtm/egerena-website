@@ -112,6 +112,18 @@ deployment:
     - /bin/cp apps/ru/egm-videos.html ${DEPLOYPATH}apps/ru/
     - /bin/cp apps/ja/egm-videos.html ${DEPLOYPATH}apps/ja/
     - /bin/cp apps/ar/egm-videos.html ${DEPLOYPATH}apps/ar/
+    - /bin/cp apps/egm-extension.css ${DEPLOYPATH}apps/
+    - /bin/cp apps/egm-extension.html ${DEPLOYPATH}apps/
+    - /bin/cp apps/egm-extension-icon-128.png ${DEPLOYPATH}apps/
+    - /bin/cp apps/es/egm-extension.html ${DEPLOYPATH}apps/es/
+    - /bin/cp apps/de/egm-extension.html ${DEPLOYPATH}apps/de/
+    - /bin/cp apps/fr/egm-extension.html ${DEPLOYPATH}apps/fr/
+    - /bin/cp apps/it/egm-extension.html ${DEPLOYPATH}apps/it/
+    - /bin/cp apps/pt/egm-extension.html ${DEPLOYPATH}apps/pt/
+    - /bin/cp apps/nl/egm-extension.html ${DEPLOYPATH}apps/nl/
+    - /bin/cp apps/ru/egm-extension.html ${DEPLOYPATH}apps/ru/
+    - /bin/cp apps/ja/egm-extension.html ${DEPLOYPATH}apps/ja/
+    - /bin/cp apps/ar/egm-extension.html ${DEPLOYPATH}apps/ar/
     - /bin/cp apps/egmac-glass.css ${DEPLOYPATH}apps/
     - /bin/cp apps/egmac-theme.js ${DEPLOYPATH}apps/
     - /bin/cp apps/egmac.html ${DEPLOYPATH}apps/

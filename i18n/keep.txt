@@ -3,6 +3,7 @@
 EGM
 EGM Downloader
 EGM DOWNLOADER
+Send to EGM Downloader
 Windows
 macOS
 Linux

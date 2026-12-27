@@ -268,6 +268,7 @@
     "And only when you open it from its button. It doesn't read what's on the page, your other tabs or your history.": "それも、ボタンから拡張機能を開いたときだけです。ページの内容、ほかのタブ、履歴は読み取りません。",
     "The address goes to the app on your computer": "アドレスは、あなたのパソコンにあるアプリに渡されます",
     "Only when you click Send to app or Send and Fetch Info. Your browser hands it over, and the extension doesn't keep it.": "「Send to app」または「Send and Fetch Info」をクリックしたときだけです。ブラウザがアドレスを渡し、拡張機能には保存されません。",
+    "When you install the extension, Firefox calls this \"browsing activity\": the address of the page you send, not your history.": "拡張機能をインストールするとき、Firefoxはこれを「ブラウジングアクティビティ」と呼びます。あなたが送るページのアドレスのことで、履歴のことではありません。",
     "The code stays in that browser": "コードはそのブラウザの中に残ります",
     "It isn't synced and it's never in the link. It only signs the link. You can remove it in the extension's settings.": "同期されず、リンクに含まれることもありません。リンクへの署名だけに使われます。拡張機能の設定で削除できます。",
     "Other websites can't put links in your app": "ほかのウェブサイトは、あなたのアプリにリンクを入れられません",

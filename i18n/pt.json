@@ -268,6 +268,7 @@
     "And only when you open it from its button. It doesn't read what's on the page, your other tabs or your history.": "E apenas quando você abre a extensão pelo botão dela. Ela não lê o conteúdo da página, suas outras abas nem seu histórico.",
     "The address goes to the app on your computer": "O endereço vai para o aplicativo no seu computador",
     "Only when you click Send to app or Send and Fetch Info. Your browser hands it over, and the extension doesn't keep it.": "Apenas quando você clica em “Send to app” ou “Send and Fetch Info”. Seu navegador entrega o endereço, e a extensão não o guarda.",
+    "When you install the extension, Firefox calls this \"browsing activity\": the address of the page you send, not your history.": "Quando você instala a extensão, o Firefox chama isso de “atividade de navegação”: o endereço da página que você envia, não o seu histórico.",
     "The code stays in that browser": "O código fica naquele navegador",
     "It isn't synced and it's never in the link. It only signs the link. You can remove it in the extension's settings.": "Ele não é sincronizado e nunca está no link. Ele apenas assina o link. Você pode remover o código nas configurações da extensão.",
     "Other websites can't put links in your app": "Outros sites não podem colocar links no seu aplicativo",

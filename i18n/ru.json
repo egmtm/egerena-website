@@ -268,6 +268,7 @@
     "And only when you open it from its button. It doesn't read what's on the page, your other tabs or your history.": "И только когда вы открываете его кнопкой. Оно не читает содержимое страницы, другие вкладки и историю.",
     "The address goes to the app on your computer": "Адрес передаётся приложению на вашем компьютере",
     "Only when you click Send to app or Send and Fetch Info. Your browser hands it over, and the extension doesn't keep it.": "Только когда вы нажимаете «Send to app» или «Send and Fetch Info». Адрес передаёт браузер, а расширение его не хранит.",
+    "When you install the extension, Firefox calls this \"browsing activity\": the address of the page you send, not your history.": "Когда вы устанавливаете расширение, Firefox называет это так: «интернет-активность». Это адрес страницы, которую вы отправляете, а не ваша история.",
     "The code stays in that browser": "Код остаётся в этом браузере",
     "It isn't synced and it's never in the link. It only signs the link. You can remove it in the extension's settings.": "Он не синхронизируется и никогда не содержится в ссылке. Он только подписывает ссылку. Удалить его можно в настройках расширения.",
     "Other websites can't put links in your app": "Другие сайты не могут добавлять ссылки в ваше приложение",

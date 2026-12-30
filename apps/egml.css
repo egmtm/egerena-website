@@ -841,7 +841,7 @@ ul li::marker {
     color: var(--terminal-dim);
 }
 .release-video {
-    margin-top: 1.25rem;
+    margin: 1.25rem 0 1.5rem;
 }
 
 /* The repository link in the build steps: terminal colour, not the browser blue */

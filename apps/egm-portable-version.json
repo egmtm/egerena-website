@@ -1,9 +1,60 @@
 {
   "_comment": "EGM Downloader Windows Portable update feed. Upload to egerena.com/apps/egm-portable-version.json",
   "_version_notes": [
-    "Updated to Electron version 45.8.2."
+    "Fixed: The app no longer stops answering while a big playlist loads. Videos now load three at a time, and the one whose Download you press goes next.",
+    "Changed: Stop Fetching now stays until the whole playlist has loaded, and keeps the videos that are ready.",
+    "Changed: Clear now also stops links that are still being read, so nothing shows up in the empty list later.",
+    "Fixed: Downloads in Subscriptions now follow your Settings for video format, fragments, metadata and subtitles.",
+    "Changed: Subscriptions now takes YouTube channels and playlists only, and tells you so. Downloads from other sites could fail there or fetch the wrong video.",
+    "Security: The app's backup way of loading history pictures now refuses two more ranges of private network addresses.",
+    "Security: Other web pages can no longer show the app inside them.",
+    "Fixed: Preview pictures no longer leave cookies. Any that were kept are removed the next time the app starts.",
+    "Fixed: The site a preview picture comes from can no longer make the app send a report about it to another site.",
+    "Fixed: After a restart, the app's window no longer remembers which sites preview pictures came from.",
+    "Fixed: Clear History now also empties the window's cache, which could keep the addresses of preview pictures until the next start.",
+    "Fixed: The security log no longer names a preview picture's site.",
+    "Fixed: Pressing Download on two videos that are still loading now asks for both names, one after the other. Before, the first one was lost.",
+    "Fixed: Using Paste & Fetch again while a link is being read no longer reads that link twice.",
+    "Fixed: Audio picked on a video that is still loading stays picked.",
+    "Fixed: Videos stopped with Cancel all while they were loading no longer read Ready.",
+    "Fixed: The format labels in History, like MP4 and FLAC, are easier to read on dark themes with a lighter background, such as Amiga.",
+    "Fixed: On the Amiga theme, error messages, Clear All in History and the green labels, like Done, are now easy to read.",
+    "Fixed: The main window no longer has a dark band along its right edge (the left edge in Arabic), easy to see in light themes.",
+    "Changed: Checking the ffmpeg and Deno downloads now needs much less memory.",
+    "Fixed: A web page can no longer bring the app's window to the front.",
+    "Fixed: The security log keeps recording after it has filled up several times.",
+    "Updated to Electron version 45.8.3."
   ],
   "_history": [
+    {
+      "version": "1.5.8.3",
+      "date": "12/30/2026",
+      "notes": [
+        "Fixed: The app no longer stops answering while a big playlist loads. Videos now load three at a time, and the one whose Download you press goes next.",
+        "Changed: Stop Fetching now stays until the whole playlist has loaded, and keeps the videos that are ready.",
+        "Changed: Clear now also stops links that are still being read, so nothing shows up in the empty list later.",
+        "Fixed: Downloads in Subscriptions now follow your Settings for video format, fragments, metadata and subtitles.",
+        "Changed: Subscriptions now takes YouTube channels and playlists only, and tells you so. Downloads from other sites could fail there or fetch the wrong video.",
+        "Security: The app's backup way of loading history pictures now refuses two more ranges of private network addresses.",
+        "Security: Other web pages can no longer show the app inside them.",
+        "Fixed: Preview pictures no longer leave cookies. Any that were kept are removed the next time the app starts.",
+        "Fixed: The site a preview picture comes from can no longer make the app send a report about it to another site.",
+        "Fixed: After a restart, the app's window no longer remembers which sites preview pictures came from.",
+        "Fixed: Clear History now also empties the window's cache, which could keep the addresses of preview pictures until the next start.",
+        "Fixed: The security log no longer names a preview picture's site.",
+        "Fixed: Pressing Download on two videos that are still loading now asks for both names, one after the other. Before, the first one was lost.",
+        "Fixed: Using Paste & Fetch again while a link is being read no longer reads that link twice.",
+        "Fixed: Audio picked on a video that is still loading stays picked.",
+        "Fixed: Videos stopped with Cancel all while they were loading no longer read Ready.",
+        "Fixed: The format labels in History, like MP4 and FLAC, are easier to read on dark themes with a lighter background, such as Amiga.",
+        "Fixed: On the Amiga theme, error messages, Clear All in History and the green labels, like Done, are now easy to read.",
+        "Fixed: The main window no longer has a dark band along its right edge (the left edge in Arabic), easy to see in light themes.",
+        "Changed: Checking the ffmpeg and Deno downloads now needs much less memory.",
+        "Fixed: A web page can no longer bring the app's window to the front.",
+        "Fixed: The security log keeps recording after it has filled up several times.",
+        "Updated to Electron version 45.8.3."
+      ]
+    },
     {
       "version": "1.5.8.2",
       "date": "12/18/2026",
@@ -45,31 +96,20 @@
         "Changed: Portable: When the app has to download its own Node.js, it now downloads 24.23.0, the version inside Electron. A Node.js 22.12 or newer that is already there is kept.",
         "Updated to Electron version 45.6.0."
       ]
-    },
-    {
-      "version": "1.5.5.0",
-      "date": "11/26/2026",
-      "notes": [
-        "New: MP4 \u00b7 H.265 video output, under MP4 \u00b7 H.264 in the Video list. A video that is already H.265 is kept as it is; any other video is converted after the download, on a supported GPU when there is one. Without one the conversion is slow, so it is not recommended.",
-        "Fixed: Upscale now works on videos recorded with a rotation, like many phone videos, which it skipped without a word.",
-        "Fixed: A direct link to a video file no longer keeps showing Fetching quality. It has no quality choices and is downloaded in your chosen format.",
-        "Updated: The installer now brings yt-dlp 2026.11.23.",
-        "Updated to Electron version 45.5.0."
-      ]
     }
   ],
-  "_last_updated": "2026-12-18T21:59:08-05:00",
-  "version": "1.5.8.2",
-  "build": 183,
-  "label": "v1.5.8.2 - Build 183 - 12/18/2026 9:05 PM EST",
+  "_last_updated": "2026-12-30T00:56:00-05:00",
+  "version": "1.5.8.3",
+  "build": 184,
+  "label": "v1.5.8.3 - Build 184 - 12/30/2026 12:01 AM EST",
   "downloadUrl": "https://egerena.com/apps/EGMd-portable.zip",
   "zip": "EGMd-portable.zip",
   "_checksums": {
-    "sha256": "bf3ce6a8c1436ed9942df96b553e6646382fb61ec02517e368448769fae14980",
+    "sha256": "4e9c71bd40816621b8f2ab458e0d759bb9acca4469b7eb86ae25116929498bc1",
     "algorithm": "SHA-256",
     "file": "EGMd-portable.zip"
   },
-  "size_bytes": 747380,
-  "signature_mldsa87": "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",
-  "signature": "DG16jppQ6vkUBT3v/tldYNpUHqEEO70S3VL51EyamaDb4hwYKE1cE8ashRlXKMKnEzbQkNXAxiItDUJUzy7VAQ=="
+  "size_bytes": 751919,
+  "signature_mldsa87": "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",
+  "signature": "enwbCcssDqenk6N95vJHOWytIjq9QpeCYuFLtVQ1hlaTrV1ira7GiCuYC+dghIhm1JstONKaEB3JoZ1oDCHeCg=="
 }

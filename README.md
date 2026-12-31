@@ -98,4 +98,4 @@ EGM — help@egmdownloader.app
 
 ## License
 
-© 2003–2026 EGM — All Rights Reserved. See [LICENSE](./LICENSE) for details.
+© 2003–2027 EGM — All Rights Reserved. See [LICENSE](./LICENSE) for details.

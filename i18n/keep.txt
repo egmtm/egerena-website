@@ -92,7 +92,7 @@ RU
 JA
 AR
 help@egmdownloader.app
-© 2003-2026 egerena.com
+© 2003-2027 egerena.com
 https://video.example/watch?v=sunset-timelapse
 https://video.example/@samplestudio
 https://video.example/@weekendkitchen

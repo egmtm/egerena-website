@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Temas do EGM Downloader: experimente todos</title>
-    <meta name="description" content="Pré-visualize todos os temas do EGM Downloader no layout real do aplicativo.">
+    <meta name="description" content="Pré-visualize todos os temas do EGM Downloader.">
     <meta name="author" content="egerena.com">
     <link rel="canonical" href="https://egerena.com/themes/pt/">
     <link rel="alternate" hreflang="en" href="https://egerena.com/themes/">
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="Temas do EGM Downloader: experimente todos">
-    <meta property="og:description" content="Pré-visualize todos os temas do EGM Downloader no layout real do aplicativo.">
+    <meta property="og:description" content="Pré-visualize todos os temas do EGM Downloader.">
     <meta property="og:url" content="https://egerena.com/themes/pt/">
     <meta property="og:image" content="https://egerena.com/apps/egm-icon-512.png">
     <meta name="twitter:card" content="summary">
@@ -36,8 +36,8 @@
     <link rel="stylesheet" href="/apps/egm-downloader.css?v=13">
     <link rel="stylesheet" href="../themes.css?v=d614429b68">
     <script src="/apps/egm-downloader.js?v=9"></script>
-    <script src="../app-data.js?v=e01bf56e8f"></script>
-    <script src="../themes.js?v=c0145f095d"></script>
+    <script src="../app-data.js?v=eed8a7eb85"></script>
+    <script src="../themes.js?v=06fff3e540"></script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -100,7 +100,7 @@
 
 <section class="wrap tp-hero">
     <h1>500 temas. É muita coisa. Experimente todos ou crie o seu.</h1>
-    <p class="lead">Todos os temas do aplicativo, pré-visualizados no layout real. Abra “Temas” na janela ou explore todos.</p>
+    <p class="lead">Todos os temas do aplicativo. Abra “Temas” na janela ou explore todos.</p>
 </section>
 
 <section class="tp-stage-wrap" aria-label="Pré-visualização do aplicativo" id="tp-wrap"
@@ -129,7 +129,7 @@
      translate="no": the app's own strings translate it (app-data.js), not the site's strings files -->
 <template id="tp-win-tpl" translate="no">
     <link rel="stylesheet" href="../app.css?v=8a31db019c">
-    <link rel="stylesheet" href="../preview.css?v=cbdf839add">
+    <link rel="stylesheet" href="../preview.css?v=28507afe88">
     <div class="egm egm-w tp-win" id="tp-win" dir="ltr" lang="en">
         <div class="egm-main" id="tp-main">
 <header>
@@ -161,26 +161,11 @@
   </div>
   <div style="flex-shrink:0;position:relative">
     <div id="nav-buttons" style="display:grid;grid-template-columns:auto auto;gap:3px">
-      <button class="nav-btn" id="subs-btn" data-i18n-attr="title:subscriptions.title" title="Subscriptions">
-        <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span data-i18n="subscriptions.title_short">Subs</span>
-      </button>
       <button class="nav-btn" data-nav="themes" data-i18n-attr="title:tooltip.nav.themes" title="Browse and switch themes">
         <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg>
         <span data-i18n="panel.tab.themes">Themes</span>
-      </button><button class="nav-btn" data-nav="history" data-i18n-attr="title:tooltip.nav.history" title="View download history">
-        <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></svg>
-        <span data-i18n="panel.tab.history">History</span>
-      </button><button class="nav-btn" data-nav="advanced" data-i18n-attr="title:tooltip.nav.advanced" title="Channels, plugins, and settings">
-        <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg>
-        <span data-i18n="advanced.title">Advanced</span>
-    </button></div>
+      </button></div>
     <div id="hamburger-panel">
-      <div class="hpanel-tabs">
-        <button class="hpanel-tab active" data-tab="history"><span data-i18n="panel.tab.history">History</span> <span id="history-tab-count" style="background:rgba(255,255,255,.2);border-radius:8px;padding:0 5px;font-size:8px"></span></button>
-        <button class="hpanel-tab" data-tab="themes" data-i18n="panel.tab.themes">Themes</button>
-        <button class="hpanel-tab" data-tab="advanced" data-i18n="advanced.title">Advanced</button>
-      </div>
       <div class="hpanel-content" id="hpanel-themes" style="display:none">
         <div style="padding:6px 6px 0">
           <button id="theme-create-btn" style="width:100%;padding:7px 0;border-radius:7px;border:1px solid var(--acc);background:var(--acc-dim);cursor:pointer;font-size:11px;font-weight:600;color:var(--acc);display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit">
@@ -328,7 +313,7 @@
 </template>
 <template id="tp-atw-tpl" translate="no">
     <link rel="stylesheet" href="../app.css?v=8a31db019c">
-    <link rel="stylesheet" href="../preview.css?v=cbdf839add">
+    <link rel="stylesheet" href="../preview.css?v=28507afe88">
     <div class="egm egm-a tp-atw" id="tp-atw" dir="ltr" lang="en">
         <div class="egm-atw">
 <div class="topbar">

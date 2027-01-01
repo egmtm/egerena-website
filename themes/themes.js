@@ -124,7 +124,6 @@
       });
     }
     function openPanel() {
-      ['history', 'advanced'].forEach(function (t) { var el = $('#hpanel-' + t, win); if (el) el.style.display = 'none'; });
       var th = $('#hpanel-themes', win);
       if (th) th.style.display = '';
       panel.classList.add('open');

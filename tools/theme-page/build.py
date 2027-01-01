@@ -252,6 +252,11 @@ header = re.sub(r'\s*<!-- Advanced tab -->.*?(?=\s*</div>\s*</div>\s*</header>)'
 header = re.sub(r'<div style="display:none" id="theme-list-static">.*?<!-- end theme-list-static -->', '', header, flags=re.S)
 if 'hpanel-advanced' in header or 'theme-list-static' in header or 'hpanel-history"' in header:
     die('the header still holds a panel the page leaves out')
+# The page shows themes, so Themes is the only button: Subs, History, Advanced and the menu's hidden tabs are left out
+header, n_btn = re.subn(r'<button class="nav-btn"(?: id="subs-btn"| data-nav="(?:history|advanced)").*?</button>', '', header, flags=re.S)
+header, n_tabs = re.subn(r'<div class="hpanel-tabs">.*?</div>', '', header, flags=re.S)
+if (n_btn, n_tabs, header.count('class="nav-btn"')) != (3, 1, 1):
+    die('the header should hold the Themes button only')
 header = clean(header)
 
 urls = clean(cut(idx, r'<div class="card" id="urls-card">', r'(?=<!-- Unified settings panel -->)', 'the links card'))

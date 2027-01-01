@@ -43,3 +43,9 @@
 :host(.tp-phone) .egm-a .topbar{gap:8px;flex-wrap:wrap}               /* title and close on top, search on its own full line */
 :host(.tp-phone) .egm-a .search-wrap{order:3;flex:1 0 100%;min-width:0}
 :host(.tp-phone) .egm-a #search{width:100%;min-width:0}
+/* Themes is the only button in the header, and bigger: the app has a grid of four small ones */
+.egm-main #nav-buttons{display:flex!important}
+.egm-main .header-nav{top:6px}                       /* sits a little lower; its menu moves with it */
+.egm-main .nav-btn{min-height:40px;padding:0 16px;gap:8px;font-size:.9rem}
+.egm-main .nav-icon{width:18px;height:18px}
+.egm-main #urls-card .row{flex-wrap:wrap!important}    /* with the Creator open on a narrow page, Max videos and Fragments go to a second line */
